@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.data/
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.claude/
+
+# Built for shared hosting
+hosting-upload/
+next-digitech-upload.zip
+hosting/config.php
+nextdigitech-data/
+nextdigitech-config.php

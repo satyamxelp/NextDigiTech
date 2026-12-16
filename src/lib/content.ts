@@ -1,0 +1,64 @@
+import "server-only";
+import { cache } from "react";
+import {
+  DEFAULT_CASE_STUDIES,
+  DEFAULT_POSTS,
+  DEFAULT_PRICING,
+  DEFAULT_SERVICES,
+  DEFAULT_TESTIMONIALS,
+  EMPTY_SETTINGS,
+} from "@/content/defaults";
+import type { BlogPost, CaseStudy, PricingPlan, Service, SiteSettings, Testimonial } from "@/content/types";
+import { hasDatabase, query } from "./db";
+
+/*
+ * Public reads. Without a database the starting content renders. With one, a failed
+ * query throws on purpose: Next keeps serving the last good page, whereas falling
+ * back to defaults would quietly show prices the admin has since changed.
+ */
+async function read<T extends object>(sql: string, fallback: T[]): Promise<T[]> {
+  if (!hasDatabase()) return fallback;
+  return query<T>(sql);
+}
+
+export const getServices = cache(() =>
+  read<Service>("SELECT * FROM services WHERE published ORDER BY sort_order, title", DEFAULT_SERVICES),
+);
+
+export async function getService(slug: string): Promise<Service | undefined> {
+  return (await getServices()).find((service) => service.slug === slug);
+}
+
+export const getPricingPlans = cache(() =>
+  read<PricingPlan>("SELECT * FROM pricing_plans WHERE published ORDER BY sort_order, price_inr", DEFAULT_PRICING),
+);
+
+export const getCaseStudies = cache(() =>
+  read<CaseStudy>("SELECT * FROM case_studies WHERE published ORDER BY sort_order, title", DEFAULT_CASE_STUDIES),
+);
+
+export const getTestimonials = cache(() =>
+  read<Testimonial>(
+    "SELECT * FROM testimonials WHERE published ORDER BY is_placeholder, sort_order, created_at",
+    DEFAULT_TESTIMONIALS,
+  ),
+);
+
+export const getPosts = cache(() =>
+  read<BlogPost>(
+    "SELECT * FROM blog_posts WHERE published AND published_at <= CURRENT_DATE ORDER BY published_at DESC, title",
+    DEFAULT_POSTS,
+  ),
+);
+
+export async function getPost(slug: string): Promise<BlogPost | undefined> {
+  return (await getPosts()).find((post) => post.slug === slug);
+}
+
+export const getSettings = cache(async (): Promise<SiteSettings> => {
+  if (!hasDatabase()) return EMPTY_SETTINGS;
+  const rows = await query<{ key: keyof SiteSettings; value: string }>("SELECT key, value FROM site_settings");
+  const settings = { ...EMPTY_SETTINGS };
+  for (const row of rows) if (row.key in settings) settings[row.key] = row.value;
+  return settings;
+});

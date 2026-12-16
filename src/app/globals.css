@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #040a08;
+  --color-ink-900: #07110e;
+  --color-ink-800: #0c1915;
+  --color-ink-700: #142922;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #047857;
+  --color-accent-teal: #14b8a6;
+  /* Lifted from Tailwind's default so small grey text stays readable on the near-black background. */
+  --color-slate-500: #7a87a1;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { @apply bg-ink-950 font-sans text-slate-300 antialiased; }
+  h1, h2, h3, h4 { @apply text-white tracking-tight text-balance; }
+  ::selection { background: rgb(16 185 129 / 0.45); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-brand-400); outline-offset: 3px; }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-brand-400), #bef264 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(100deg, var(--color-brand-600), #0f766e);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background-color: rgb(255 255 255 / 0.035);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9375rem;
+  color: #fff;
+  transition: border-color 0.15s, background-color 0.15s;
+  &::placeholder { color: rgb(148 163 184 / 0.65); }
+  &:hover { border-color: rgb(255 255 255 / 0.22); }
+  &:focus { border-color: var(--color-brand-400); background-color: rgb(255 255 255 / 0.055); }
+  &[aria-invalid="true"] { border-color: #f87171; }
+  & option { background-color: var(--color-ink-800); }
+}
+
+.prose-page { @apply space-y-5 leading-7 text-slate-300; }
+.prose-page h2 { @apply pt-6 text-2xl font-semibold; }
+.prose-page h3 { @apply pt-3 text-lg font-semibold; }
+.prose-page ul { @apply list-disc space-y-2 pl-5; }
+.prose-page ol { @apply list-decimal space-y-2 pl-5; }
+.prose-page a { @apply text-brand-300 underline underline-offset-4 hover:text-white; }
+.prose-page strong { @apply font-semibold text-white; }
+.prose-page blockquote { @apply border-l-2 border-brand-500 pl-4 text-slate-400; }
+.prose-page code { @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm; }
+
+/* ── Live effects. Every looping animation has a "live-" class so it can be paused or removed in one place. ── */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8vw, 5vh, 0) scale(1.15); }
+  66% { transform: translate3d(-6vw, 3vh, 0) scale(0.9); }
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes flow { to { stroke-dashoffset: -36; } }
+@keyframes beat { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.72); } }
+@keyframes rise-fall { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.62); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes breathe { 0%, 100% { opacity: 0.55; scale: 1; } 50% { opacity: 1; scale: 1.18; } }
+@keyframes shine { 0%, 60% { transform: translateX(-130%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+
+.live-drift { animation: drift 18s ease-in-out infinite; }
+.live-shimmer {
+  background-image: linear-gradient(100deg, var(--color-brand-400), #bef264 25%, var(--color-accent-teal) 40%, var(--color-brand-400) 50%, #bef264 75%, var(--color-accent-teal) 90%, var(--color-brand-400));
+  background-size: 200% 100%;
+  animation: shimmer 7s linear infinite;
+}
+.live-marquee { animation: marquee 26s linear infinite; }
+.live-marquee-frame:hover .live-marquee { animation-play-state: paused; }
+.live-flow { animation: flow 1.6s linear infinite; }
+.live-beat { animation: beat 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.live-bar { animation: rise-fall 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.live-orbit { animation: orbit 14s linear infinite; }
+.live-bob { animation: bob 7s ease-in-out infinite; }
+.live-breathe { animation: breathe 6s ease-in-out infinite; }
+.live-shine { position: relative; overflow: hidden; }
+.live-shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent);
+  animation: shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* The glow that follows the cursor across cards. */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgb(52 211 153 / 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+
+html[data-motion="off"] [class*="live-"],
+html[data-motion="off"] [class*="live-"]::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [class*="live-"], [class*="live-"]::after { animation: none !important; }
+  .live-shine::after { display: none; }
+  .live-marquee { width: 100% !important; }
+  .live-marquee > [aria-hidden="true"] { display: none; }
+  .live-marquee > ul { width: 100%; flex-wrap: wrap; justify-content: center; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

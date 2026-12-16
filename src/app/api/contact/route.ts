@@ -1,0 +1,43 @@
+import { after, NextResponse } from "next/server";
+import { hasDatabase } from "@/lib/db";
+import { sendLeadNotification } from "@/lib/email";
+import { clientIp, isSameOrigin, jsonError, readJson } from "@/lib/http";
+import { createInquiry } from "@/lib/leads";
+import { allowRequest } from "@/lib/rate-limit";
+import { contactSchema, fieldErrors } from "@/lib/validation/contact";
+
+export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return jsonError(403, "Request not allowed.");
+
+  const body = await readJson(request, 20_000);
+  if (!body) return jsonError(400, "Invalid request.");
+
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    return jsonError(422, "Please check the highlighted fields.", { fields: fieldErrors(parsed.error) });
+  }
+
+  // A filled honeypot is a bot. Answer as if it worked so it learns nothing.
+  if (parsed.data.company_fax) return NextResponse.json({ ok: true }, { status: 201 });
+
+  const unavailable = "We could not save your enquiry just now. Please try again in a few minutes.";
+  if (!hasDatabase()) return jsonError(503, unavailable);
+
+  try {
+    const [ipAllowed, emailAllowed] = await Promise.all([
+      allowRequest("contact-ip", clientIp(request), 8, 600),
+      allowRequest("contact-email", parsed.data.email, 4, 3600),
+    ]);
+    if (!ipAllowed || !emailAllowed) {
+      return jsonError(429, "You have sent several enquiries already. Please try again later.");
+    }
+
+    const inquiryId = await createInquiry(parsed.data);
+    // The enquiry is safe in the database; the visitor should not wait on the mail server.
+    after(() => sendLeadNotification(inquiryId).catch((error: unknown) => console.error("[contact] notify:", error)));
+    return NextResponse.json({ ok: true }, { status: 201 });
+  } catch (error) {
+    console.error("[contact]", error);
+    return jsonError(503, unavailable);
+  }
+}
