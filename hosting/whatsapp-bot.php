@@ -93,6 +93,9 @@ function record(string $from, string $source, array $details): void
             $body .= ucfirst($key) . ': ' . $value . "\n";
         }
         nd_mail("$source: +$from", $body);
+        if (nd_config('notify_whatsapp') !== '') {
+            nd_whatsapp_alert($lead['name'] ?? "+$from", "+$from", $lead['service'] ?? $source);
+        }
     }
 }
 

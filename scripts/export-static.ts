@@ -3,7 +3,7 @@
  *
  *   SITE_URL=https://yourdomain.com pnpm export:static
  *
- * Content is read from your local database while building, so edit in the local admin, then export and upload again.
+ * No database is used: page content is in src/content, and your email and WhatsApp settings are in hosting/config.php.
  */
 import "./env";
 import { execFileSync } from "node:child_process";
@@ -18,6 +18,15 @@ const zip = resolve(root, "next-digitech-upload.zip");
 const siteUrl = (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 if (!siteUrl) throw new Error("Set SITE_URL, for example SITE_URL=https://yourdomain.com");
 const isLocal = /\/\/(localhost|127\.0\.0\.1)/.test(siteUrl);
+
+// The one public setting the pages need. Passwords and keys stay on the server and are never read here.
+const config = resolve(root, "hosting/config.php");
+const whatsapp = existsSync(config)
+  ? execFileSync("php", ["-r", 'echo (require $argv[1])["site_whatsapp"] ?? "";', "--", config]).toString().trim()
+  : "";
+if (whatsapp && !/^\+\d{8,15}$/.test(whatsapp)) {
+  throw new Error("site_whatsapp in hosting/config.php must be + and country code with digits only, for example +919876543210");
+}
 
 rmSync(stage, { recursive: true, force: true });
 for (const item of ["src", "public", "next.config.ts", "tsconfig.json", "postcss.config.mjs", "package.json"]) {
@@ -53,6 +62,8 @@ execFileSync(resolve(root, "node_modules/.bin/next"), ["build", stage], {
     NODE_ENV: "production",
     STATIC_EXPORT_ROOT: root,
     NEXT_PUBLIC_SITE_URL: siteUrl,
+    DATABASE_URL: "",
+    NEXT_PUBLIC_WHATSAPP_NUMBER: whatsapp,
     NEXT_PUBLIC_CONTACT_ENDPOINT: "/contact.php",
   },
 });
@@ -71,4 +82,5 @@ rmSync(zip, { force: true });
 execFileSync("zip", ["-qr", zip, "."], { cwd: output });
 
 console.log(`\nDone. Upload the contents of hosting-upload/ (or unzip ${zip}) into public_html.`);
+if (!whatsapp) console.warn("Note: no site_whatsapp in hosting/config.php, so the chat sends people to the contact form.");
 if (isLocal) console.warn(`WARNING: built for ${siteUrl}. Set SITE_URL to your real domain before uploading.`);

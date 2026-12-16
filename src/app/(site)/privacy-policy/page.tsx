@@ -24,7 +24,7 @@ export default async function PrivacyPage() {
       </ul>
       <p>We rely on your consent and on our legitimate interest in responding to business enquiries. We do not sell your personal information.</p>
       <h2>Who we share it with</h2>
-      <p>Service providers that host this website and its database, deliver our email and, with your consent, provide analytics. They process data on our behalf. We may also disclose information where the law requires it.</p>
+      <p>Service providers that host this website, deliver our email and WhatsApp alerts and, with your consent, provide analytics. They process data on our behalf. We may also disclose information where the law requires it.</p>
       <h2>International transfers</h2>
       <p>We work with businesses in several countries, and our providers may process data outside yours. We take reasonable steps to make sure it remains protected.</p>
       <h2>How long we keep it</h2>

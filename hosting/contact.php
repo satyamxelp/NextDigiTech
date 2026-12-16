@@ -121,6 +121,10 @@ foreach ($lead as $key => $value) {
 }
 $sent = nd_mail("{$lead['source']}: {$lead['name']} ({$lead['business']})", $body, $lead['email']);
 
+if (nd_config('notify_whatsapp') !== '' && ($problem = nd_whatsapp_alert($lead['name'], $lead['phone'], $lead['service'])) !== '') {
+    error_log("[whatsapp alert] $problem");
+}
+
 // Never claim success if the enquiry went nowhere.
 if (!$saved && !$sent) {
     error_log('[contact] enquiry could not be saved or emailed');

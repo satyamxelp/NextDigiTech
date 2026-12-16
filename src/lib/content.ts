@@ -56,7 +56,8 @@ export async function getPost(slug: string): Promise<BlogPost | undefined> {
 }
 
 export const getSettings = cache(async (): Promise<SiteSettings> => {
-  if (!hasDatabase()) return EMPTY_SETTINGS;
+  // Without a database, the public WhatsApp number comes from hosting/config.php via the export script.
+  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "" };
   const rows = await query<{ key: keyof SiteSettings; value: string }>("SELECT key, value FROM site_settings");
   const settings = { ...EMPTY_SETTINGS };
   for (const row of rows) if (row.key in settings) settings[row.key] = row.value;
