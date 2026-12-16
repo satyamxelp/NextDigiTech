@@ -3,7 +3,6 @@
 import { ArrowRight, MessageCircle, Send, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { track } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/format";
 import { BUDGET_OPTIONS, SERVICE_OPTIONS } from "@/lib/validation/options";
 
@@ -127,7 +126,7 @@ export function WhatsAppChat({ number }: { number: string }) {
                 {number ? (
                   <>
                     <Bubble>Thanks, {name}. Press the button, then send the message in WhatsApp.</Bubble>
-                    <a href={whatsappLink(number, summary)} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { service })} className={action}>
+                    <a href={whatsappLink(number, summary)} target="_blank" rel="noopener noreferrer" className={action}>
                       Continue on WhatsApp <ArrowRight className="size-4" aria-hidden />
                     </a>
                   </>

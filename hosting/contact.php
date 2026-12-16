@@ -45,15 +45,21 @@ if ($get('company_fax') !== '') {
     reply(201, ['ok' => true]);
 }
 
+// The short form on the ad landing page asks only for name, phone and service.
+$quick = $get('intent') === 'quick';
+
 $errors = [];
 foreach (['full_name' => ['name', 100], 'business_name' => ['business name', 140]] as $field => [$label, $max]) {
+    if ($quick && $field === 'business_name') {
+        continue;
+    }
     if ($length($get($field)) < 2) {
         $errors[$field] = "Please enter your $label";
     } elseif ($length($get($field)) > $max) {
         $errors[$field] = "That $label is too long";
     }
 }
-if (!filter_var($get('email'), FILTER_VALIDATE_EMAIL) || strlen($get('email')) > 200) {
+if (!$quick && (!filter_var($get('email'), FILTER_VALIDATE_EMAIL) || strlen($get('email')) > 200)) {
     $errors['email'] = 'Enter a valid email address';
 }
 if (strlen($get('phone')) > 30 || !preg_match('/^\+?[\d\s().\-]+$/', $get('phone')) || strlen(preg_replace('/\D/', '', $get('phone'))) < 7) {
@@ -72,13 +78,13 @@ if ($website !== '') {
 if (!in_array($get('service'), SERVICES, true)) {
     $errors['service'] = 'Choose a service';
 }
-if (!in_array($get('budget'), BUDGETS, true)) {
+if (!$quick && !in_array($get('budget'), BUDGETS, true)) {
     $errors['budget'] = 'Choose a budget range';
 }
 if ($length($get('message')) > 3000) {
     $errors['message'] = 'Please keep this under 3,000 characters';
 }
-if (!in_array($get('intent'), ['general', 'consultation'], true)) {
+if (!in_array($get('intent'), ['general', 'consultation', 'quick'], true)) {
     $errors['intent'] = 'Choose what you would like to do';
 }
 if ($get('preferred_date') !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $get('preferred_date'))) {
@@ -95,12 +101,12 @@ if ($errors) {
 }
 
 $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-if (!nd_allow('contact-ip', $ip, 8, 600) || !nd_allow('contact-email', $get('email'), 4, 3600)) {
+if (!nd_allow('contact-ip', $ip, 8, 600) || !nd_allow('contact-email', $get('email') ?: preg_replace('/\D/', '', $get('phone')), 4, 3600)) {
     reply(429, ['error' => 'You have sent several enquiries already. Please try again later.']);
 }
 
 $lead = [
-    'source' => $get('intent') === 'consultation' ? 'Consultation request' : 'Contact form',
+    'source' => $quick ? 'Ad landing page' : ($get('intent') === 'consultation' ? 'Consultation request' : 'Contact form'),
     'name' => $get('full_name'),
     'business' => $get('business_name'),
     'email' => $get('email'),
@@ -119,7 +125,7 @@ foreach ($lead as $key => $value) {
         $body .= ucfirst($key) . ': ' . $value . "\n";
     }
 }
-$sent = nd_mail("{$lead['source']}: {$lead['name']} ({$lead['business']})", $body, $lead['email']);
+$sent = nd_mail("{$lead['source']}: {$lead['name']}" . ($lead['business'] === '' ? '' : " ({$lead['business']})"), $body, $lead['email']);
 
 if (nd_config('notify_whatsapp') !== '' && ($problem = nd_whatsapp_alert($lead['name'], $lead['phone'], $lead['service'])) !== '') {
     error_log("[whatsapp alert] $problem");

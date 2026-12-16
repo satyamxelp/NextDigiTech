@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { enquiryEmail } from "@/lib/enquiry-email";
-import { contactSchema } from "@/lib/validation/contact";
+import { contactSchema, fromQuickLead, quickLeadSchema } from "@/lib/validation/contact";
 
 const data = contactSchema.parse({
   full_name: "Asha <b>Rao</b>",
@@ -36,5 +36,22 @@ describe("enquiry email", () => {
 
   it("leaves out the WhatsApp button without a country code", () => {
     expect(enquiryEmail({ ...data, phone: "98765 43210" }).html).not.toContain("wa.me");
+  });
+});
+
+describe("short enquiry from the ad page", () => {
+  const lead = fromQuickLead(
+    quickLeadSchema.parse({
+      intent: "quick", full_name: "Ravi", phone: "+91 98765 43210", service: "SEO Services",
+      consent: true, source_path: "/get-started?utm_campaign=dec", company_fax: "",
+    }),
+  );
+
+  it("builds an email without empty rows or a reply-by-email button", () => {
+    const { subject, html, text } = enquiryEmail(lead);
+    expect(subject).toBe("New enquiry: Ravi");
+    expect(html).not.toContain("mailto:");
+    expect(text).not.toContain("Monthly budget");
+    expect(text).toContain("Sent from: /get-started?utm_campaign=dec");
   });
 });

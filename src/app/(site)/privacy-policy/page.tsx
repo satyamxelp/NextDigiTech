@@ -14,7 +14,7 @@ export default async function PrivacyPage() {
         <li><strong>Details you give us:</strong> name, business name, email, phone or WhatsApp number, website, the service and budget you select, your preferred call time and your message.</li>
         <li><strong>WhatsApp messages:</strong> if you message us on WhatsApp, an automated assistant may ask a few questions. We keep your number and your answers so we can reply. WhatsApp is a service of Meta, which handles messages under its own terms.</li>
         <li><strong>Technical data:</strong> a scrambled (hashed) form of your IP address and email, used only to limit abuse of our forms, and your browser’s time zone for scheduling calls.</li>
-        <li><strong>Analytics data:</strong> only if you accept analytics cookies, usage information collected through Google Analytics or Google Tag Manager.</li>
+        <li><strong>Analytics and advertising data:</strong> only if you accept cookies, usage information collected through Google Analytics, Google Tag Manager or the Meta Pixel. Meta uses Pixel information to measure our ads and may use it to show ads, under its own terms.</li>
       </ul>
       <h2>How we use it</h2>
       <ul>
@@ -32,7 +32,7 @@ export default async function PrivacyPage() {
       <h2>Your rights</h2>
       <p>Depending on where you live (including under India’s Digital Personal Data Protection Act, the UK and EU GDPR, California privacy law and the Australian Privacy Act), you may have the right to access, correct or delete your information, object to or restrict its use, or withdraw consent. Contact us and we will respond within the legal time limit. You may also complain to your local data protection authority.</p>
       <h2>Cookies</h2>
-      <p>Analytics cookies are set only after you accept them, and you can change your choice from the footer. Essential cookies are used only to keep our staff signed in to the site’s administration area.</p>
+      <p>Analytics and advertising cookies are set only after you accept them, and you can change your choice from the footer. Essential cookies are used only to keep our staff signed in to the site’s administration area.</p>
       <h2>Security</h2>
       <p>We use encrypted connections, access controls and reputable providers. No method of transmission or storage is completely secure.</p>
       <h2>Changes</h2>

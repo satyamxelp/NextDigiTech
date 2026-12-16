@@ -1,7 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/section";
-import { NAV_LINKS, SITE } from "@/content/site";
+import { type NAV_LINKS, SITE } from "@/content/site";
 import type { Service, SiteSettings } from "@/content/types";
 import { whatsappLink } from "@/lib/format";
 import { CookieSettingsButton } from "./analytics";
@@ -10,7 +10,7 @@ import { SocialLinks } from "./social-links";
 
 const linkClass = "text-sm text-slate-400 transition hover:text-white";
 
-export function Footer({ services, settings }: { services: Service[]; settings: SiteSettings }) {
+export function Footer({ links, services, settings }: { links: readonly (typeof NAV_LINKS)[number][]; services: Service[]; settings: SiteSettings }) {
   return (
     <footer className="border-t border-white/[0.07] bg-ink-900/40">
       <Container className="py-14">
@@ -33,7 +33,7 @@ export function Footer({ services, settings }: { services: Service[]; settings: 
           <nav aria-label="Company">
             <h2 className="mb-4 text-sm font-semibold">Company</h2>
             <ul className="space-y-3">
-              {[...NAV_LINKS.filter((l) => l.href !== "/services"), { href: "/contact", label: "Contact" }].map((link) => (
+              {[...links.filter((l) => l.href !== "/services"), { href: "/contact", label: "Contact" }].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>{link.label}</Link>
                 </li>

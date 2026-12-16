@@ -7,7 +7,7 @@ export const revalidate = 300;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, studies, posts] = await Promise.all([getServices(), getCaseStudies(), getPosts()]);
   const paths = [
-    "", "/about", "/services", "/industries", "/case-studies", "/pricing", "/blog", "/contact", "/privacy-policy", "/terms",
+    "", "/about", "/services", "/industries", ...(studies.length ? ["/case-studies"] : []), "/pricing", "/blog", "/contact", "/privacy-policy", "/terms",
     ...services.map((item) => `/services/${item.slug}`),
     ...studies.map((item) => `/case-studies/${item.slug}`),
   ];

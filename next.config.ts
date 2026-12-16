@@ -8,7 +8,7 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
   {
     key: "Content-Security-Policy",
-    value: "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+    value: "base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'; object-src 'none'",
   },
 ];
 

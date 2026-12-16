@@ -6,10 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { NAV_LINKS } from "@/content/site";
+import type { NAV_LINKS } from "@/content/site";
 import { Logo } from "./logo";
 
-export function Header() {
+export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // Remember which page the menu was opened on, so navigating closes it.
@@ -47,7 +47,7 @@ export function Header() {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
+          {links.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
               <Link
@@ -92,7 +92,7 @@ export function Header() {
             transition={{ duration: 0.18 }}
             className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/[0.08] bg-ink-950 px-5 pt-4 pb-10 lg:hidden"
           >
-            {NAV_LINKS.map((link) => (
+            {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuPath(null)} className="block border-b border-white/[0.07] py-4 text-lg text-white">
                 {link.label}
               </Link>

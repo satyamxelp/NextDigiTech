@@ -24,7 +24,7 @@ export async function createInquiry(data: ContactData): Promise<string> {
     // Serialises concurrent submissions from one address so both cannot create a lead.
     await client.query("SELECT pg_advisory_xact_lock(hashtext(lower($1)))", [data.email]);
     const existing = await client.query<{ id: string }>(
-      `SELECT id FROM leads WHERE lower(email) = lower($1) AND status NOT IN ('converted', 'lost')
+      `SELECT id FROM leads WHERE $1 <> '' AND lower(email) = lower($1) AND status NOT IN ('converted', 'lost')
        ORDER BY created_at DESC LIMIT 1`,
       [data.email],
     );

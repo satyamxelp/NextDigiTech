@@ -6,7 +6,7 @@ import { createInquiry } from "@/lib/leads";
 import { allowInMemory } from "@/lib/memory-limit";
 import { emailEnquiry, whatsappAlert } from "@/lib/notify";
 import { allowRequest } from "@/lib/rate-limit";
-import { contactSchema, fieldErrors } from "@/lib/validation/contact";
+import { contactSchema, fieldErrors, fromQuickLead, quickLeadSchema } from "@/lib/validation/contact";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return jsonError(403, "Request not allowed.");
@@ -14,7 +14,8 @@ export async function POST(request: Request) {
   const body = await readJson(request, 20_000);
   if (!body) return jsonError(400, "Invalid request.");
 
-  const parsed = contactSchema.safeParse(body);
+  const quick = (body as { intent?: unknown }).intent === "quick";
+  const parsed = quick ? quickLeadSchema.transform(fromQuickLead).safeParse(body) : contactSchema.safeParse(body);
   if (!parsed.success) {
     return jsonError(422, "Please check the highlighted fields.", { fields: fieldErrors(parsed.error) });
   }
@@ -22,10 +23,11 @@ export async function POST(request: Request) {
   // A filled honeypot is a bot. Answer as if it worked so it learns nothing.
   if (parsed.data.company_fax) return NextResponse.json({ ok: true }, { status: 201 });
 
+  const sender = (parsed.data.email || parsed.data.phone.replace(/\D/g, "")).toLowerCase();
   const unavailable = "We could not save your enquiry just now. Please try again in a few minutes.";
   // Without a database the enquiry is delivered straight to you, so only report success if the email went out.
   if (!hasDatabase()) {
-    if (!allowInMemory(`ip:${clientIp(request)}`, 8, 600) || !allowInMemory(`email:${parsed.data.email.toLowerCase()}`, 4, 3600)) {
+    if (!allowInMemory(`ip:${clientIp(request)}`, 8, 600) || !allowInMemory(`email:${sender}`, 4, 3600)) {
       return jsonError(429, "You have sent several enquiries already. Please try again later.");
     }
     const [emailed] = await Promise.all([emailEnquiry(parsed.data), whatsappAlert(parsed.data)]);
@@ -35,7 +37,7 @@ export async function POST(request: Request) {
   try {
     const [ipAllowed, emailAllowed] = await Promise.all([
       allowRequest("contact-ip", clientIp(request), 8, 600),
-      allowRequest("contact-email", parsed.data.email, 4, 3600),
+      allowRequest("contact-email", sender, 4, 3600),
     ]);
     if (!ipAllowed || !emailAllowed) {
       return jsonError(429, "You have sent several enquiries already. Please try again later.");

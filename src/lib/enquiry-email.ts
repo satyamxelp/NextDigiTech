@@ -26,7 +26,7 @@ function button(href: string, label: string, background: string, color: string):
 export function enquiryEmail(data: ContactData): { subject: string; html: string; text: string } {
   const consultation = data.intent === "consultation";
   const kind = consultation ? "Strategy call request" : "New enquiry";
-  const subject = oneLine(`${kind}: ${data.business_name} (${data.full_name})`);
+  const subject = oneLine(data.business_name ? `${kind}: ${data.business_name} (${data.full_name})` : `${kind}: ${data.full_name}`);
   const callTime = consultation
     ? `${readableDate(data.preferred_date)}, ${data.preferred_time || "any time"} (${data.timezone || "time zone unknown"})`
     : "";
@@ -34,12 +34,13 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
   const rows: [label: string, value: string, href?: string][] = [
     ["Name", data.full_name],
     ["Business", data.business_name],
-    ["Email", data.email, `mailto:${data.email}`],
+    ["Email", data.email, data.email && `mailto:${data.email}`],
     ["Phone / WhatsApp", data.phone, `tel:${data.phone.replace(/[^\d+]/g, "")}`],
     ["Website", data.website_url, data.website_url],
     ["Service", data.service],
     ["Monthly budget", data.budget],
     ["Preferred call", callTime],
+    ["Sent from", data.source_path],
   ];
   const filled = rows.filter(([, value]) => value);
 
@@ -63,7 +64,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
     : "";
 
   const actions = [
-    button(`mailto:${data.email}?subject=${encodeURIComponent(`Your enquiry about ${data.service}`)}`, "Reply by email", "#047857", "#ffffff"),
+    data.email ? button(`mailto:${data.email}?subject=${encodeURIComponent(`Your enquiry about ${data.service}`)}`, "Reply by email", "#047857", "#ffffff") : "",
     whatsapp ? button(whatsapp, "Message on WhatsApp", "#1f9d55", "#ffffff") : "",
     button(`tel:${data.phone.replace(/[^\d+]/g, "")}`, "Call", "#eef4f1", "#10241c"),
   ].join("");
@@ -81,7 +82,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
 <tr><td style="padding:28px 28px 8px;">
 <span style="${FONT}display:inline-block;padding:5px 12px;border-radius:999px;background:#d8f5e8;color:#047857;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${kind}</span>
 <h1 style="${FONT}margin:14px 0 4px;color:#10241c;font-size:24px;line-height:1.3;">${escapeHtml(data.full_name)}</h1>
-<p style="${FONT}margin:0;color:#6b7c75;font-size:15px;">${escapeHtml(data.business_name)} &middot; ${escapeHtml(data.service)}</p>
+<p style="${FONT}margin:0;color:#6b7c75;font-size:15px;">${[data.business_name, data.service].filter(Boolean).map(escapeHtml).join(" &middot; ")}</p>
 </td></tr>
 <tr><td style="padding:12px 28px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">

@@ -22,7 +22,7 @@ export async function emailEnquiry(data: ContactData): Promise<boolean> {
         body: JSON.stringify({
           from: process.env.MAIL_FROM || "Next Digitech website <onboarding@resend.dev>",
           to: [to],
-          reply_to: data.email,
+          reply_to: data.email || undefined,
           subject,
           html,
           text,
@@ -44,7 +44,7 @@ export async function emailEnquiry(data: ContactData): Promise<boolean> {
           connectionTimeout: 10_000,
           socketTimeout: 15_000,
         })
-        .sendMail({ from: process.env.SMTP_USER, to, replyTo: data.email, subject, html, text });
+        .sendMail({ from: process.env.SMTP_USER, to, replyTo: data.email || undefined, subject, html, text });
       return true;
     }
 

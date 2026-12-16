@@ -9,6 +9,7 @@ import "./env";
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { DEFAULT_CASE_STUDIES } from "../src/content/defaults";
 
 const root = resolve(import.meta.dirname, "..");
 const stage = resolve(root, ".data/static-build");
@@ -36,6 +37,10 @@ for (const item of ["src", "public", "next.config.ts", "tsconfig.json", "postcss
 // These need a Node server, so they are not part of the shared-hosting build.
 for (const item of ["src/app/admin", "src/app/api", "src/proxy.ts"]) {
   rmSync(resolve(stage, item), { recursive: true, force: true });
+}
+
+if (!DEFAULT_CASE_STUDIES.some((study) => !study.is_demo)) {
+  rmSync(resolve(stage, "src/app/(site)/case-studies/[slug]"), { recursive: true, force: true });
 }
 
 const patch = (file: string, from: string | RegExp, to: string) => {

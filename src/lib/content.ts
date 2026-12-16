@@ -34,16 +34,20 @@ export const getPricingPlans = cache(() =>
   read<PricingPlan>("SELECT * FROM pricing_plans WHERE published ORDER BY sort_order, price_inr", DEFAULT_PRICING),
 );
 
-export const getCaseStudies = cache(() =>
+const allCaseStudies = cache(() =>
   read<CaseStudy>("SELECT * FROM case_studies WHERE published ORDER BY sort_order, title", DEFAULT_CASE_STUDIES),
 );
 
-export const getTestimonials = cache(() =>
+const allTestimonials = cache(() =>
   read<Testimonial>(
     "SELECT * FROM testimonials WHERE published ORDER BY is_placeholder, sort_order, created_at",
     DEFAULT_TESTIMONIALS,
   ),
 );
+
+// Sample projects and placeholder reviews are never shown to visitors. Real ones appear as soon as you add them.
+export const getCaseStudies = async () => (await allCaseStudies()).filter((study) => !study.is_demo);
+export const getTestimonials = async () => (await allTestimonials()).filter((item) => !item.is_placeholder);
 
 export const getPosts = cache(() =>
   read<BlogPost>(

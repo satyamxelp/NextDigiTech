@@ -47,6 +47,33 @@ export const contactSchema = z.object({
   company_fax: z.string().max(200),
 });
 
+/** The three-field form on the ad landing page. */
+export const quickLeadSchema = z.object({
+  intent: z.literal("quick"),
+  full_name: contactSchema.shape.full_name,
+  phone: contactSchema.shape.phone,
+  service: contactSchema.shape.service,
+  consent: contactSchema.shape.consent,
+  source_path: contactSchema.shape.source_path,
+  company_fax: contactSchema.shape.company_fax,
+});
+
+/** Gives a short enquiry the same shape as a full one, with the unasked fields left empty. */
+export function fromQuickLead(lead: z.output<typeof quickLeadSchema>): ContactData {
+  return {
+    ...lead,
+    intent: "general",
+    business_name: "",
+    email: "",
+    website_url: "",
+    budget: "" as ContactData["budget"], // not asked
+    message: "",
+    preferred_date: "",
+    preferred_time: "",
+    timezone: "",
+  };
+}
+
 export type ContactInput = z.input<typeof contactSchema>;
 export type ContactData = z.output<typeof contactSchema>;
 
