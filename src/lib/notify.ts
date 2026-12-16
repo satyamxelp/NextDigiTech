@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { LEAD_EMAIL } from "@/content/contact-details";
+import { enquiryEmail } from "./enquiry-email";
 import type { ContactData } from "./validation/contact";
 
 /* Delivers an enquiry without a database: the details by email, a short alert on WhatsApp. */
@@ -10,21 +11,7 @@ const oneLine = (value: string) => value.replace(/\s+/g, " ").trim();
 export async function emailEnquiry(data: ContactData): Promise<boolean> {
   const to = process.env.LEAD_NOTIFY_EMAIL || LEAD_EMAIL;
 
-  const subject = oneLine(`${data.intent === "consultation" ? "Strategy call request" : "New enquiry"}: ${data.business_name}`);
-  const text = [
-    `Name: ${data.full_name}`,
-    `Business: ${data.business_name}`,
-    `Email: ${data.email}`,
-    `Phone / WhatsApp: ${data.phone}`,
-    `Website: ${data.website_url || "—"}`,
-    `Service: ${data.service}`,
-    `Monthly budget: ${data.budget}`,
-    ...(data.intent === "consultation"
-      ? [`Consultation: ${data.preferred_date || "any day"}, ${data.preferred_time || "any time"} (${data.timezone || "time zone unknown"})`]
-      : []),
-    "",
-    data.message || "(no message)",
-  ].join("\n");
+  const { subject, html, text } = enquiryEmail(data);
 
   try {
     // Over HTTPS. Hosts such as Render's free plan block the usual mail (SMTP) ports.
@@ -37,6 +24,7 @@ export async function emailEnquiry(data: ContactData): Promise<boolean> {
           to: [to],
           reply_to: data.email,
           subject,
+          html,
           text,
         }),
         signal: AbortSignal.timeout(10_000),
@@ -56,7 +44,7 @@ export async function emailEnquiry(data: ContactData): Promise<boolean> {
           connectionTimeout: 10_000,
           socketTimeout: 15_000,
         })
-        .sendMail({ from: process.env.SMTP_USER, to, replyTo: data.email, subject, text });
+        .sendMail({ from: process.env.SMTP_USER, to, replyTo: data.email, subject, html, text });
       return true;
     }
 
