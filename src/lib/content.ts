@@ -9,6 +9,7 @@ import {
   EMPTY_SETTINGS,
 } from "@/content/defaults";
 import type { BlogPost, CaseStudy, PricingPlan, Service, SiteSettings, Testimonial } from "@/content/types";
+import { WHATSAPP_NUMBER } from "@/content/contact-details";
 import { hasDatabase, query } from "./db";
 
 /*
@@ -56,8 +57,8 @@ export async function getPost(slug: string): Promise<BlogPost | undefined> {
 }
 
 export const getSettings = cache(async (): Promise<SiteSettings> => {
-  // Without a database, the public WhatsApp number comes from hosting/config.php via the export script.
-  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "" };
+  // Without a database the number comes from the environment (the export script sets it) or contact-details.ts.
+  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER };
   const rows = await query<{ key: keyof SiteSettings; value: string }>("SELECT key, value FROM site_settings");
   const settings = { ...EMPTY_SETTINGS };
   for (const row of rows) if (row.key in settings) settings[row.key] = row.value;

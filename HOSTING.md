@@ -68,3 +68,24 @@ greeting message. The website chat works with it the same way.
 ## Keep private
 
 Never share or commit `hosting/config.php`. Delete old entries from `leads.csv` when you no longer need them.
+
+## Hosting on Render instead (Node, no database)
+
+Render runs the Next.js app itself, so the PHP files are not used there. Leave `DATABASE_URL` unset.
+
+1. Create a free account at resend.com **with the address that should receive enquiries**, and make an API key.
+   Without a verified domain, Resend only delivers to that one address.
+2. In Render → your service → Environment, add:
+
+   | Key | Value |
+   |---|---|
+   | `RESEND_API_KEY` | the key from Resend (never put it in the code) |
+   | `NEXT_PUBLIC_SITE_URL` | the site's address, such as `https://nextdigitech.in` |
+   | `NOTIFY_WHATSAPP`, `CALLMEBOT_APIKEY` | optional WhatsApp alert (see section 1) |
+
+   The email address and website WhatsApp number are in `src/content/contact-details.ts`.
+
+3. Deploy, then send a test enquiry. If it fails, Render → Logs shows a line starting `[email]`.
+
+Render's free plan blocks ordinary mail (SMTP) ports, and puts an idle site to sleep, so the first visit can be slow.
+The admin dashboard does not work without a database.

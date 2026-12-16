@@ -3,6 +3,8 @@ import { hasDatabase } from "@/lib/db";
 import { sendLeadNotification } from "@/lib/email";
 import { clientIp, isSameOrigin, jsonError, readJson } from "@/lib/http";
 import { createInquiry } from "@/lib/leads";
+import { allowInMemory } from "@/lib/memory-limit";
+import { emailEnquiry, whatsappAlert } from "@/lib/notify";
 import { allowRequest } from "@/lib/rate-limit";
 import { contactSchema, fieldErrors } from "@/lib/validation/contact";
 
@@ -21,7 +23,14 @@ export async function POST(request: Request) {
   if (parsed.data.company_fax) return NextResponse.json({ ok: true }, { status: 201 });
 
   const unavailable = "We could not save your enquiry just now. Please try again in a few minutes.";
-  if (!hasDatabase()) return jsonError(503, unavailable);
+  // Without a database the enquiry is delivered straight to you, so only report success if the email went out.
+  if (!hasDatabase()) {
+    if (!allowInMemory(`ip:${clientIp(request)}`, 8, 600) || !allowInMemory(`email:${parsed.data.email.toLowerCase()}`, 4, 3600)) {
+      return jsonError(429, "You have sent several enquiries already. Please try again later.");
+    }
+    const [emailed] = await Promise.all([emailEnquiry(parsed.data), whatsappAlert(parsed.data)]);
+    return emailed ? NextResponse.json({ ok: true }, { status: 201 }) : jsonError(503, unavailable);
+  }
 
   try {
     const [ipAllowed, emailAllowed] = await Promise.all([
