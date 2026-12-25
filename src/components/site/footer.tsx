@@ -34,7 +34,7 @@ export function Footer({ links, services, settings }: { links: readonly (typeof 
           <nav aria-label="Company">
             <h2 className="mb-4 text-sm font-semibold">Company</h2>
             <ul className="space-y-3">
-              {[...links.filter((l) => l.href !== "/services"), { href: "/contact", label: "Contact" }].map((link) => (
+              {[...links.filter((l) => l.href !== "/services" && !LANDING_PAGES.some((page) => `/${page.slug}` === l.href)), { href: "/contact", label: "Contact" }].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>{link.label}</Link>
                 </li>

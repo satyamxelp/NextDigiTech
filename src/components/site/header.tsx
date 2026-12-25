@@ -62,10 +62,10 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" variant="ghost" size="sm" className="max-sm:hidden">
+          <ButtonLink href="/contact" variant="ghost" size="sm" className="max-sm:hidden lg:max-xl:hidden">
             Contact
           </ButtonLink>
-          <ButtonLink href="/contact?intent=consultation" size="sm" className="max-sm:hidden">
+          <ButtonLink href="/contact?intent=consultation" size="sm" className="whitespace-nowrap max-sm:hidden">
             Book a Strategy Call
           </ButtonLink>
           <button

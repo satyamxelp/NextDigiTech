@@ -10,6 +10,8 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { href: "/services", label: "Services" },
+  { href: "/google-ads-agency", label: "Google Ads" },
+  { href: "/meta-ads-agency", label: "Meta Ads" },
   { href: "/industries", label: "Industries" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/pricing", label: "Pricing" },
