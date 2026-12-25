@@ -7,6 +7,10 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Mo
 
 See [HOSTING.md](HOSTING.md): `SITE_URL=https://yourdomain.com pnpm export:static`.
 
+## Advertising
+
+See [ADS_SETUP.md](ADS_SETUP.md) for the landing pages, lead tracking and Google Ads setup.
+
 ## Run it locally
 
 ```bash

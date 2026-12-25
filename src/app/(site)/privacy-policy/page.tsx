@@ -7,12 +7,13 @@ export const metadata = pageMetadata("Privacy Policy", "How NEXT DIGITECH collec
 export default async function PrivacyPage() {
   const { contact_email } = await getSettings();
   return (
-    <LegalPage title="Privacy Policy" description="What we collect when you use this website, why, and the choices you have." updated="16 December 2026" email={contact_email}>
+    <LegalPage title="Privacy Policy" description="What we collect when you use this website, why, and the choices you have." updated="25 December 2026" email={contact_email}>
       <p>NEXT DIGITECH (“we”, “us”) provides digital marketing and technology services. This policy covers this website and the enquiries you send through it.</p>
       <h2>Information we collect</h2>
       <ul>
         <li><strong>Details you give us:</strong> name, business name, email, phone or WhatsApp number, website, the service and budget you select, your preferred call time and your message.</li>
         <li><strong>WhatsApp messages:</strong> if you message us on WhatsApp, an automated assistant may ask a few questions. We keep your number and your answers so we can reply. WhatsApp is a service of Meta, which handles messages under its own terms.</li>
+        <li><strong>How you found us:</strong> the page you arrived on, the referring website and any campaign or ad click identifiers in the address (such as UTM tags or Google’s click ID). These are saved with your enquiry so we know which advertising works. They are remembered in your browser for the visit, or for up to 90 days if you accept cookies.</li>
         <li><strong>Technical data:</strong> a scrambled (hashed) form of your IP address and email, used only to limit abuse of our forms, and your browser’s time zone for scheduling calls.</li>
         <li><strong>Analytics and advertising data:</strong> only if you accept cookies, usage information collected through Google Analytics, Google Tag Manager or the Meta Pixel. Meta uses Pixel information to measure our ads and may use it to show ads, under its own terms.</li>
       </ul>
@@ -25,6 +26,7 @@ export default async function PrivacyPage() {
       <p>We rely on your consent and on our legitimate interest in responding to business enquiries. We do not sell your personal information.</p>
       <h2>Who we share it with</h2>
       <p>Service providers that host this website, deliver our email and WhatsApp alerts and, with your consent, provide analytics. They process data on our behalf. We may also disclose information where the law requires it.</p>
+      <p>With your cookie consent, we may tell Google that an enquiry resulted from an ad, including a one-way scrambled (hashed) form of your phone number or email so it can be matched. We may also report to Google that an ad click later became a qualified enquiry or a customer. We never send your name or message.</p>
       <h2>International transfers</h2>
       <p>We work with businesses in several countries, and our providers may process data outside yours. We take reasonable steps to make sure it remains protected.</p>
       <h2>How long we keep it</h2>

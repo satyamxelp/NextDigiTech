@@ -87,5 +87,14 @@ Render runs the Next.js app itself, so the PHP files are not used there. Leave `
 
 3. Deploy, then send a test enquiry. If it fails, Render → Logs shows a line starting `[email]`.
 
-Render's free plan blocks ordinary mail (SMTP) ports, and puts an idle site to sleep, so the first visit can be slow.
+Render's free plan blocks ordinary mail (SMTP) ports.
+
+### Keeping the site awake
+
+The free plan puts a site to sleep after 15 minutes without visitors. The server therefore requests its own
+`/api/health` every 10 minutes (`src/instrumentation.ts`); there is nothing to set up.
+
+A sleeping site cannot wake itself, so also add a free monitor at uptimerobot.com or cron-job.org that opens
+`https://your-site.onrender.com/api/health` every 5 to 10 minutes. It brings the site back after a restart and tells
+you when it is down. One service running all month fits within Render's 750 free hours; two would not.
 The admin dashboard does not work without a database.

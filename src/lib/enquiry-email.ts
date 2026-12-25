@@ -34,6 +34,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
   const rows: [label: string, value: string, href?: string][] = [
     ["Name", data.full_name],
     ["Business", data.business_name],
+    ["Business type", data.business_type ?? ""],
     ["Email", data.email, data.email && `mailto:${data.email}`],
     ["Phone / WhatsApp", data.phone, `tel:${data.phone.replace(/[^\d+]/g, "")}`],
     ["Website", data.website_url, data.website_url],
@@ -41,6 +42,10 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
     ["Monthly budget", data.budget],
     ["Preferred call", callTime],
     ["Sent from", data.source_path],
+    ["Campaign", [data.attribution?.utm_source, data.attribution?.utm_medium, data.attribution?.utm_campaign, data.attribution?.utm_term].filter(Boolean).join(" / ")],
+    ["Google click ID", data.attribution?.gclid || data.attribution?.gbraid || data.attribution?.wbraid || ""],
+    ["Landing page", data.attribution?.landing_page ?? ""],
+    ["Came from", data.attribution?.referrer ?? ""],
   ];
   const filled = rows.filter(([, value]) => value);
 

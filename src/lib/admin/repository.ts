@@ -12,7 +12,11 @@ function values(resource: ResourceDef, data: Record<string, unknown>) {
   const columns = resource.fields.map((field) => field.name);
   const params = resource.fields.map((field) =>
     // pg would send a JS array as a Postgres array, not JSON.
-    field.type === "list" || field.type === "pairs" ? JSON.stringify(data[field.name]) : data[field.name],
+    field.type === "list" || field.type === "pairs"
+      ? JSON.stringify(data[field.name])
+      : field.type === "date" && !data[field.name]
+        ? null // an empty optional date
+        : data[field.name],
   );
   return { columns, params };
 }

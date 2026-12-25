@@ -1,9 +1,12 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { getAttribution } from "@/lib/attribution";
+import { newSubmissionId, saveLead } from "@/lib/lead-handoff";
 import { track } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/format";
 import { fieldErrors, quickLeadSchema, SERVICE_OPTIONS } from "@/lib/validation/contact";
@@ -11,8 +14,11 @@ import { fieldErrors, quickLeadSchema, SERVICE_OPTIONS } from "@/lib/validation/
 /** Name, phone, service. Kept short for people arriving from an ad on their phone. */
 export function LeadForm({ whatsapp }: { whatsapp: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [failure, setFailure] = useState("");
+  const router = useRouter();
+  const submission = useRef("");
+  const started = useRef(false);
 
   const chat = whatsapp ? whatsappLink(whatsapp, "Hi NEXT DIGITECH, I saw your ad and I'd like to talk about growing my business.") : "";
   const chatButton = chat && (
@@ -34,6 +40,8 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
       consent: true, // pressing the button is the agreement, as the line under it says
       source_path: (window.location.pathname + window.location.search).slice(0, 150),
       company_fax: value("company_fax"),
+      attribution: getAttribution(),
+      submission_id: (submission.current ||= newSubmissionId()),
     };
     setFailure("");
     const parsed = quickLeadSchema.safeParse(payload);
@@ -51,10 +59,10 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json().catch(() => ({}))) as { error?: string; fields?: Record<string, string> };
+      const result = (await response.json().catch(() => ({}))) as { id?: string; error?: string; fields?: Record<string, string> };
       if (response.ok) {
-        track("generate_lead", { service: payload.service });
-        setStatus("sent");
+        saveLead({ id: result.id ?? payload.submission_id ?? "", service: payload.service, consultation: false, phone: payload.phone, email: "" });
+        router.push("/thank-you");
         return;
       }
       if (result.fields) setErrors(result.fields);
@@ -63,17 +71,6 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
       setFailure("We could not reach the server. Check your connection and try again.");
     }
     setStatus("idle");
-  }
-
-  if (status === "sent") {
-    return (
-      <div role="status" className="space-y-5 py-6 text-center">
-        <CheckCircle2 className="mx-auto size-12 text-emerald-300" aria-hidden />
-        <h2 className="text-2xl font-semibold">Thank you, we have your request.</h2>
-        <p className="text-slate-400">We will contact you on the number you shared.</p>
-        {chatButton}
-      </div>
-    );
   }
 
   const invalid = (name: string) => ({
@@ -88,7 +85,15 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
     );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="space-y-4"
+      onFocus={() => {
+        if (!started.current) track("form_start", { form: "get-started" });
+        started.current = true;
+      }}
+    >
       <h2 className="text-xl font-semibold">Get your free strategy call</h2>
       <div>
         <label htmlFor="full_name" className="mb-1.5 block text-sm text-slate-300">Your name</label>

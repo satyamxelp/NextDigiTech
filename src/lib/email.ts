@@ -2,6 +2,9 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { getSettings } from "./content";
 import { query } from "./db";
+import { emailEnquiry } from "./notify";
+import type { ContactData } from "./validation/contact";
+import { ATTRIBUTION_KEYS, type Attribution } from "./validation/options";
 
 interface InquiryRow {
   id: string;
@@ -33,6 +36,14 @@ export async function sendLeadNotification(inquiryId: string): Promise<EmailStat
   const [inquiry] = await query<InquiryRow>("SELECT * FROM inquiries WHERE id = $1", [inquiryId]);
   if (!inquiry) return "failed";
 
+  // Over HTTPS where configured: Render's free plan blocks SMTP.
+  if (process.env.RESEND_API_KEY) {
+    const row = inquiry as InquiryRow & Attribution & { business_type: string; source_path: string };
+    const attribution = Object.fromEntries(ATTRIBUTION_KEYS.map((key) => [key, row[key] ?? ""]));
+    const sent = await emailEnquiry({ ...row, preferred_date: row.preferred_date ?? "", attribution } as unknown as ContactData);
+    return setStatus(inquiryId, sent ? "sent" : "failed", sent ? "" : "The email service refused it. See the server log.");
+  }
+
   const to = process.env.LEAD_NOTIFY_EMAIL || (await getSettings()).contact_email;
   const host = process.env.SMTP_HOST;
   if (!host || !to) {
@@ -53,6 +64,7 @@ export async function sendLeadNotification(inquiryId: string): Promise<EmailStat
 
   const lines = [
     `Name: ${inquiry.full_name}`,
+    `Business type: ${(inquiry as InquiryRow & { business_type?: string }).business_type || "—"}`,
     `Business: ${inquiry.business_name}`,
     `Email: ${inquiry.email}`,
     `Phone / WhatsApp: ${inquiry.phone}`,
@@ -70,9 +82,9 @@ export async function sendLeadNotification(inquiryId: string): Promise<EmailStat
     await transport.sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER || to,
       to,
-      replyTo: { name: oneLine(inquiry.full_name), address: inquiry.email },
+      replyTo: inquiry.email ? { name: oneLine(inquiry.full_name), address: inquiry.email } : undefined,
       subject: oneLine(
-        `${inquiry.intent === "consultation" ? "Strategy call request" : "New enquiry"}: ${inquiry.business_name}`,
+        `${inquiry.intent === "consultation" ? "Strategy call request" : "New enquiry"}: ${inquiry.business_name || inquiry.full_name}`,
       ),
       // Plain text only, so nothing a visitor types can become markup in the agency's inbox.
       text: lines.join("\n"),

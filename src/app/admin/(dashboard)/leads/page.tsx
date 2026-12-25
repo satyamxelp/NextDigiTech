@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { LeadStatusSelect } from "@/components/admin/actions";
 import { AdminHeader, cell, formatDateTime, RowLink, Table } from "@/components/admin/ui";
-import { ButtonLink } from "@/components/ui/button";
-import { LEAD_STATUSES, type LeadStatus } from "@/lib/admin/resources";
+import { Button, ButtonLink, buttonClasses } from "@/components/ui/button";
+import { CHANNELS, leadWhere, parseLeadFilters } from "@/lib/admin/lead-filters";
+import { LEAD_STATUSES, statusLabel, type LeadStatus } from "@/lib/admin/resources";
 import { requireAdmin } from "@/lib/auth/session";
 import { query } from "@/lib/db";
+import { formatDate } from "@/lib/format";
 
 export const metadata = { title: "Leads" };
 
@@ -12,64 +13,78 @@ interface Lead {
   id: string;
   full_name: string;
   business_name: string;
+  business_type: string;
   email: string;
   phone: string;
   service: string;
   status: LeadStatus;
   source: string;
+  utm_source: string;
+  utm_campaign: string;
+  gclid: string;
+  assigned_to: string;
+  follow_up_on: string | null;
   created_at: Date;
 }
 
-type Props = { searchParams: Promise<{ status?: string; q?: string }> };
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default async function LeadsPage({ searchParams }: Props) {
   await requireAdmin();
-  const params = await searchParams;
-  const status = LEAD_STATUSES.find((item) => item === params.status);
-  const search = (typeof params.q === "string" ? params.q : "").trim().slice(0, 100);
-  const rows = await query<Lead>(
-    `SELECT * FROM leads
-     WHERE ($1::text IS NULL OR status = $1)
-       AND ($2 = '' OR strpos(lower(concat_ws(' ', full_name, business_name, email, phone)), lower($2)) > 0)
-     ORDER BY created_at DESC LIMIT 300`,
-    [status ?? null, search],
-  );
-  const tab = (value?: LeadStatus) => {
-    const next = new URLSearchParams({ ...(value && { status: value }), ...(search && { q: search }) }).toString();
-    return `/admin/leads${next ? `?${next}` : ""}`;
-  };
+  const filters = parseLeadFilters(await searchParams);
+  const { where, values } = leadWhere(filters);
+  const rows = await query<Lead>(`SELECT * FROM leads WHERE ${where} ORDER BY created_at DESC LIMIT 300`, values);
+  const active = new URLSearchParams(Object.entries(filters).filter((entry): entry is [string, string] => Boolean(entry[1]))).toString();
+  const filterKey = active || "all";
 
   return (
     <>
       <AdminHeader title="Leads" description="Website enquiries appear here automatically. Add leads from calls or referrals by hand.">
-        <ButtonLink href="/admin/leads/new" size="sm">Add lead</ButtonLink>
+        <div className="flex flex-wrap gap-2">
+          <a className={buttonClasses({ size: "sm", variant: "secondary" })} href={`/api/admin/export?type=leads&${active}`}>Export CSV</a>
+          <a className={buttonClasses({ size: "sm", variant: "secondary" })} href={`/api/admin/export?type=google-offline&${active}`}>Google Ads offline conversions</a>
+          <ButtonLink href="/admin/leads/new" size="sm">Add lead</ButtonLink>
+        </div>
       </AdminHeader>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Filter by status" className="flex flex-wrap gap-1">
-          {[undefined, ...LEAD_STATUSES].map((value) => (
-            <Link key={value ?? "all"} href={tab(value)} aria-current={status === value ? "page" : undefined} className={`rounded-full px-3 py-1.5 text-sm capitalize ${status === value ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"}`}>
-              {value ?? "all"}
-            </Link>
-          ))}
-        </nav>
-        <form action="/admin/leads" className="flex gap-2">
-          {status && <input type="hidden" name="status" value={status} />}
-          <input key={search} type="search" name="q" defaultValue={search} placeholder="Search name, email, phone" aria-label="Search leads" className="field !w-60 !py-1.5" />
-        </form>
-      </div>
-      <Table head={["Name", "Contact", "Service", "Source", "Added", "Status"]} empty={rows.length === 0}>
+      <form key={filterKey} action="/admin/leads" className="mb-4 grid gap-2 sm:grid-cols-3 xl:grid-cols-4">
+        <input type="search" name="q" defaultValue={filters.q} placeholder="Name, email, phone" aria-label="Search leads" className="field !py-1.5" />
+        <select name="status" defaultValue={filters.status ?? ""} aria-label="Status" className="field !py-1.5 capitalize">
+          <option value="">All statuses</option>
+          {LEAD_STATUSES.map((value) => <option key={value} value={value}>{statusLabel(value)}</option>)}
+        </select>
+        <select name="channel" defaultValue={filters.channel ?? ""} aria-label="Channel" className="field !py-1.5">
+          <option value="">All channels</option>
+          {Object.entries(CHANNELS).map(([value, [label]]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+        <input name="campaign" defaultValue={filters.campaign} placeholder="Campaign (utm_campaign)" aria-label="Campaign" className="field !py-1.5" />
+        <input name="assigned" defaultValue={filters.assigned} placeholder="Assigned to" aria-label="Assigned to" className="field !py-1.5" />
+        <input type="date" name="from" defaultValue={filters.from} aria-label="Added from" className="field !py-1.5" />
+        <input type="date" name="to" defaultValue={filters.to} aria-label="Added until" className="field !py-1.5" />
+        <div className="flex gap-2">
+          <Button type="submit" size="sm">Apply</Button>
+          <ButtonLink href="/admin/leads" size="sm" variant="ghost">Clear</ButtonLink>
+        </div>
+      </form>
+      <Table head={["Name", "Contact", "Service", "Source", "Follow up", "Added", "Status"]} empty={rows.length === 0}>
         {rows.map((lead) => (
           <tr key={lead.id}>
             <td className={cell}>
               <RowLink href={`/admin/leads/${lead.id}`}>{lead.full_name}</RowLink>
-              <span className="block text-xs text-slate-500">{lead.business_name}</span>
+              <span className="block text-xs text-slate-500">{lead.business_name || lead.business_type}</span>
             </td>
             <td className={cell}>
-              {lead.email}
-              <span className="block text-xs text-slate-500">{lead.phone}</span>
+              {lead.phone}
+              <span className="block text-xs text-slate-500">{lead.email}</span>
             </td>
             <td className={cell}>{lead.service || "—"}</td>
-            <td className={`${cell} capitalize`}>{lead.source}</td>
+            <td className={cell}>
+              {lead.gclid ? "Google Ads" : lead.utm_source || <span className="capitalize">{lead.source}</span>}
+              <span className="block text-xs text-slate-500">{lead.utm_campaign}</span>
+            </td>
+            <td className={`${cell} whitespace-nowrap text-slate-400`}>
+              {lead.follow_up_on ? formatDate(lead.follow_up_on) : "—"}
+              <span className="block text-xs text-slate-500">{lead.assigned_to}</span>
+            </td>
             <td className={`${cell} whitespace-nowrap text-slate-400`}>{formatDateTime(lead.created_at)}</td>
             <td className={cell}><LeadStatusSelect key={lead.status} id={lead.id} status={lead.status} name={lead.full_name} /></td>
           </tr>

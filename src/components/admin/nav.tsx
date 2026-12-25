@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, FileText, Inbox, IndianRupee, LayoutDashboard, MessageSquareQuote, Newspaper, Settings, Users } from "lucide-react";
+import { Briefcase, FileText, Inbox, IndianRupee, LayoutDashboard, Megaphone, MessageSquareQuote, Newspaper, Settings, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,6 +8,7 @@ const ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/admin/leads", label: "Leads", icon: Users },
+  { href: "/admin/spend", label: "Ad spend", icon: Megaphone },
   { href: "/admin/services", label: "Services", icon: Briefcase },
   { href: "/admin/pricing", label: "Pricing", icon: IndianRupee },
   { href: "/admin/case-studies", label: "Case studies", icon: FileText },

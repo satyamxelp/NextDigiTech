@@ -115,7 +115,7 @@ export function ResourceForm({ resourceKey, record }: { resourceKey: string; rec
                   <textarea {...common} className={`field resize-y ${field.type === "markdown" ? "min-h-80 font-mono !text-sm" : "min-h-28"}`} value={value as string} onChange={(e) => set(field.name, e.target.value)} />
                 ) : field.type === "select" ? (
                   <select {...common} className="field" value={value as string} onChange={(e) => set(field.name, e.target.value)}>
-                    {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                    {field.options.map((option) => <option key={option} value={option}>{option.replaceAll("_", " ")}</option>)}
                   </select>
                 ) : (
                   <input {...common} className="field" type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "email" ? "email" : "text"} min={field.type === "number" ? 0 : undefined} value={value as string} onChange={(e) => set(field.name, e.target.value)} />

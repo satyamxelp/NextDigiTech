@@ -35,7 +35,7 @@ for (const item of ["src", "public", "next.config.ts", "tsconfig.json", "postcss
 }
 
 // These need a Node server, so they are not part of the shared-hosting build.
-for (const item of ["src/app/admin", "src/app/api", "src/proxy.ts"]) {
+for (const item of ["src/app/admin", "src/app/api", "src/proxy.ts", "src/instrumentation.ts"]) {
   rmSync(resolve(stage, item), { recursive: true, force: true });
 }
 

@@ -1,9 +1,12 @@
 "use client";
 
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { getAttribution } from "@/lib/attribution";
+import { newSubmissionId, saveLead } from "@/lib/lead-handoff";
 import { track } from "@/lib/analytics";
 import { BUDGET_OPTIONS, contactSchema, fieldErrors, SERVICE_OPTIONS, TIME_SLOTS } from "@/lib/validation/contact";
 
@@ -49,15 +52,12 @@ export function ContactForm({
 }) {
   const [intent, setIntent] = useState<Intent>(initialIntent);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [failure, setFailure] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
-  // The confirmation is much shorter than the form, so bring it back into view (and to screen readers).
-  const showConfirmation = useCallback((node: HTMLDivElement | null) => {
-    node?.focus({ preventScroll: true });
-    node?.scrollIntoView({ block: "center" });
-  }, []);
-
+  const router = useRouter();
+  const submission = useRef("");
+  const started = useRef(false);
   const invalid = (name: string) => ({
     id: name,
     name,
@@ -94,6 +94,8 @@ export function ContactForm({
       consent: form.get("consent") === "on",
       source_path: window.location.pathname + window.location.search.slice(0, 150),
       company_fax: value("company_fax"),
+      attribution: getAttribution(),
+      submission_id: (submission.current ||= newSubmissionId()),
     };
 
     const parsed = contactSchema.safeParse(payload);
@@ -107,10 +109,10 @@ export function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json().catch(() => ({}))) as { error?: string; fields?: Record<string, string> };
+      const result = (await response.json().catch(() => ({}))) as { id?: string; error?: string; fields?: Record<string, string> };
       if (response.ok) {
-        track("generate_lead", { service: payload.service, intent });
-        setStatus("sent");
+        saveLead({ id: result.id ?? payload.submission_id ?? "", service: payload.service, consultation: intent === "consultation", phone: payload.phone, email: payload.email });
+        router.push("/thank-you");
         return;
       }
       setStatus("idle");
@@ -122,21 +124,16 @@ export function ContactForm({
     }
   }
 
-  if (status === "sent") {
-    return (
-      <div ref={showConfirmation} tabIndex={-1} role="status" className="flex min-h-96 flex-col items-center justify-center text-center outline-none">
-        <CheckCircle2 className="size-12 text-emerald-300" aria-hidden />
-        <h2 className="mt-5 text-2xl font-semibold">Thank you, we have your {intent === "consultation" ? "request" : "enquiry"}.</h2>
-        <p className="mt-3 max-w-sm text-slate-400">
-          {intent === "consultation" ? "We will be in touch to confirm a time for your call." : "We will reply using the details you shared."}
-        </p>
-        <Button variant="secondary" className="mt-8" onClick={() => setStatus("idle")}>Send another message</Button>
-      </div>
-    );
-  }
-
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate>
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      onFocus={() => {
+        if (!started.current) track("form_start", { form: "contact" });
+        started.current = true;
+      }}
+    >
       <fieldset>
         <legend className="sr-only">What would you like to do?</legend>
         <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 p-1">

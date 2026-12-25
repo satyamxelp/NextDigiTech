@@ -1,6 +1,16 @@
 import { z } from "zod";
 
-import { BUDGET_OPTIONS, SERVICE_OPTIONS, TIME_SLOTS } from "./options";
+import {
+  AD_BUDGET_OPTIONS,
+  ATTRIBUTION_KEYS,
+  type AttributionKey,
+  BUDGET_OPTIONS,
+  BUSINESS_TYPES,
+  LANDING_SERVICES,
+  PROJECT_BUDGET_OPTIONS,
+  SERVICE_OPTIONS,
+  TIME_SLOTS,
+} from "./options";
 
 export { BUDGET_OPTIONS, SERVICE_OPTIONS, TIME_SLOTS };
 
@@ -24,6 +34,15 @@ function isWebUrl(value: string): boolean {
   }
 }
 
+// Tracking values come from the address bar, so they are trimmed to a sane length and never rejected.
+const tracked = z.string().transform((v) => v.trim().slice(0, 500)).optional().catch(undefined);
+const attribution = z
+  .object(Object.fromEntries(ATTRIBUTION_KEYS.map((key) => [key, tracked])) as Record<AttributionKey, typeof tracked>)
+  .optional()
+  .catch(undefined);
+/** One id per filled-in form, so a double press or retry is stored once. */
+const submissionId = z.uuid().optional().catch(undefined);
+
 export const contactSchema = z.object({
   full_name: text("name", 100),
   business_name: text("business name", 140),
@@ -45,6 +64,9 @@ export const contactSchema = z.object({
   source_path: z.string().max(200),
   // Honeypot: hidden from people, tempting to bots.
   company_fax: z.string().max(200),
+  attribution,
+  submission_id: submissionId,
+  business_type: z.string().max(60).optional(),
 });
 
 /** The three-field form on the ad landing page. */
@@ -56,7 +78,40 @@ export const quickLeadSchema = z.object({
   consent: contactSchema.shape.consent,
   source_path: contactSchema.shape.source_path,
   company_fax: contactSchema.shape.company_fax,
+  attribution,
+  submission_id: submissionId,
 });
+
+/** The form on the service landing pages: name, mobile, business type and budget. */
+export const landingLeadSchema = z.object({
+  intent: z.literal("landing"),
+  full_name: contactSchema.shape.full_name,
+  phone: contactSchema.shape.phone,
+  service: z.enum(LANDING_SERVICES),
+  business_type: z.enum(BUSINESS_TYPES, { error: "Choose your business type" }),
+  budget: z.enum([...new Set([...AD_BUDGET_OPTIONS, ...PROJECT_BUDGET_OPTIONS])] as [string, ...string[]], { error: "Choose a budget range" }),
+  consent: contactSchema.shape.consent,
+  source_path: contactSchema.shape.source_path,
+  company_fax: contactSchema.shape.company_fax,
+  attribution,
+  submission_id: submissionId,
+});
+
+export function fromLandingLead(lead: z.output<typeof landingLeadSchema>): ContactData {
+  return {
+    ...lead,
+    intent: "general",
+    service: lead.service as ContactData["service"],
+    budget: lead.budget as ContactData["budget"],
+    business_name: "",
+    email: "",
+    website_url: "",
+    message: "",
+    preferred_date: "",
+    preferred_time: "",
+    timezone: "",
+  };
+}
 
 /** Gives a short enquiry the same shape as a full one, with the unasked fields left empty. */
 export function fromQuickLead(lead: z.output<typeof quickLeadSchema>): ContactData {

@@ -4,7 +4,7 @@ import { Loader2, LogOut, Mail, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { LEAD_STATUSES, type LeadStatus } from "@/lib/admin/resources";
+import { LEAD_STATUSES, statusLabel, type LeadStatus } from "@/lib/admin/resources";
 import { adminRequest, hardNavigate } from "./request";
 
 /** Two clicks to delete, so one stray tap never destroys a record. */
@@ -69,7 +69,7 @@ export function LeadStatusSelect({ id, status, name }: { id: string; status: Lea
         disabled={pending}
         onChange={(event) => change(event.target.value as LeadStatus)}
       >
-        {LEAD_STATUSES.map((option) => <option key={option} value={option}>{option}</option>)}
+        {LEAD_STATUSES.map((option) => <option key={option} value={option}>{statusLabel(option)}</option>)}
       </select>
       {error && <span role="alert" className="text-xs text-red-300">{error}</span>}
     </span>

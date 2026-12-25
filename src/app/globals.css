@@ -66,6 +66,9 @@
   & option { background-color: var(--color-ink-800); }
 }
 
+/* Room for the mobile action bar on landing pages; the cookie banner sits above it. */
+@media (max-width: 47.99rem) { html:has([data-sticky-bar]) { --sticky-bar: 4.75rem; } }
+
 .prose-page { @apply space-y-5 leading-7 text-slate-300; }
 .prose-page h2 { @apply pt-6 text-2xl font-semibold; }
 .prose-page h3 { @apply pt-3 text-lg font-semibold; }

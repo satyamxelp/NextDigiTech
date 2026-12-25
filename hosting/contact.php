@@ -6,6 +6,10 @@ require __DIR__ . '/lib.php';
 const SERVICES = ['Performance Marketing', 'SEO Services', 'Social Media Marketing', 'Website Development', 'Business Automation', 'Complete growth strategy', 'Not sure yet'];
 const BUDGETS = ['Under ₹25,000 / $300', '₹25,000–₹75,000 / $300–$900', '₹75,000–₹2,00,000 / $900–$2,400', 'Above ₹2,00,000 / $2,400', 'Not decided yet'];
 const TIMES = ['Morning (9–12)', 'Afternoon (12–4)', 'Evening (4–8)'];
+const BUSINESS_TYPES = ['Real Estate', 'Interior Design', 'Dental Clinic', 'Healthcare', 'Gym or Fitness', 'Coaching Institute', 'Restaurant', 'Hotel', 'Solar Installation', 'Packers and Movers', 'Car Detailing', 'E-commerce', 'Local Service Business', 'B2B Company', 'Other'];
+const AD_BUDGETS = ['Below ₹10,000', '₹10,000 – ₹25,000', '₹25,000 – ₹50,000', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000', 'Not decided yet'];
+const PROJECT_BUDGETS = ['Below ₹25,000', '₹25,000 – ₹50,000', '₹50,000 – ₹1,00,000', 'Above ₹1,00,000', 'Not decided yet'];
+const LANDING_SERVICES = ['Google Ads Management', 'Meta Ads Management', 'Lead Generation', 'Website Development', 'SEO Services', 'Social Media Marketing', 'Business Automation', 'Shopify Development'];
 
 function reply(int $status, array $body): void
 {
@@ -46,7 +50,9 @@ if ($get('company_fax') !== '') {
 }
 
 // The short form on the ad landing page asks only for name, phone and service.
-$quick = $get('intent') === 'quick';
+// Service landing pages ask for name, phone, business type and budget.
+$landing = $get('intent') === 'landing';
+$quick = $get('intent') === 'quick' || $landing;
 
 $errors = [];
 foreach (['full_name' => ['name', 100], 'business_name' => ['business name', 140]] as $field => [$label, $max]) {
@@ -75,7 +81,13 @@ if ($website !== '') {
         $errors['website_url'] = 'Enter a valid website address';
     }
 }
-if (!in_array($get('service'), SERVICES, true)) {
+if ($landing && !in_array($get('business_type'), BUSINESS_TYPES, true)) {
+    $errors['business_type'] = 'Choose your business type';
+}
+if ($landing && !in_array($get('budget'), array_merge(AD_BUDGETS, PROJECT_BUDGETS), true)) {
+    $errors['budget'] = 'Choose a budget range';
+}
+if (!in_array($get('service'), $landing ? LANDING_SERVICES : SERVICES, true)) {
     $errors['service'] = 'Choose a service';
 }
 if (!$quick && !in_array($get('budget'), BUDGETS, true)) {
@@ -84,7 +96,7 @@ if (!$quick && !in_array($get('budget'), BUDGETS, true)) {
 if ($length($get('message')) > 3000) {
     $errors['message'] = 'Please keep this under 3,000 characters';
 }
-if (!in_array($get('intent'), ['general', 'consultation', 'quick'], true)) {
+if (!in_array($get('intent'), ['general', 'consultation', 'quick', 'landing'], true)) {
     $errors['intent'] = 'Choose what you would like to do';
 }
 if ($get('preferred_date') !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $get('preferred_date'))) {
@@ -105,17 +117,32 @@ if (!nd_allow('contact-ip', $ip, 8, 600) || !nd_allow('contact-email', $get('ema
     reply(429, ['error' => 'You have sent several enquiries already. Please try again later.']);
 }
 
+/** Where the visitor came from, as one readable line. */
+function nd_campaign($attribution): string
+{
+    if (!is_array($attribution)) {
+        return '';
+    }
+    $parts = [];
+    foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'landing_page', 'referrer'] as $key) {
+        if (is_string($attribution[$key] ?? null) && $attribution[$key] !== '') {
+            $parts[] = "$key=" . substr(nd_one_line($attribution[$key]), 0, 300);
+        }
+    }
+    return implode('; ', $parts);
+}
+
 $lead = [
-    'source' => $quick ? 'Ad landing page' : ($get('intent') === 'consultation' ? 'Consultation request' : 'Contact form'),
+    'source' => $quick ? ($landing ? 'Landing page' : 'Ad landing page') : ($get('intent') === 'consultation' ? 'Consultation request' : 'Contact form'),
     'name' => $get('full_name'),
-    'business' => $get('business_name'),
+    'business' => $get('business_name') ?: $get('business_type'),
     'email' => $get('email'),
     'phone' => $get('phone'),
     'website' => $website,
     'service' => $get('service'),
     'budget' => $get('budget'),
     'preferred' => trim($get('preferred_date') . ' ' . $get('preferred_time') . ' ' . substr($get('timezone'), 0, 80)),
-    'message' => $get('message'),
+    'message' => $get('message') ?: nd_campaign($input['attribution'] ?? null),
 ];
 
 $saved = nd_save_lead($lead);

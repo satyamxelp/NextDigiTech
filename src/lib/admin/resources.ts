@@ -31,7 +31,10 @@ export interface ResourceDef {
   defaults: Record<string, unknown>;
 }
 
-export const LEAD_STATUSES = ["new", "contacted", "qualified", "converted", "lost"] as const;
+export const LEAD_STATUSES = [
+  "new", "contacted", "follow_up", "qualified", "proposal_sent", "negotiation", "converted", "lost", "spam",
+] as const;
+export const statusLabel = (value: string) => value.replaceAll("_", " ");
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
 const sortOrder: FieldDef = { name: "sort_order", label: "Display order", type: "number", help: "Lower numbers appear first." };
@@ -53,11 +56,32 @@ export const RESOURCES: Record<string, ResourceDef> = {
       { name: "email", label: "Email", type: "email" },
       { name: "phone", label: "Phone / WhatsApp", type: "text", max: 30 },
       { name: "service", label: "Service", type: "text" },
+      { name: "business_type", label: "Business type", type: "text" },
       { name: "budget", label: "Budget", type: "text" },
       { name: "status", label: "Status", type: "select", options: LEAD_STATUSES, required: true },
-      { name: "notes", label: "Notes", type: "textarea", wide: true, max: 10000 },
+      { name: "assigned_to", label: "Assigned to", type: "text", max: 80, help: "Name of the person handling this lead." },
+      { name: "follow_up_on", label: "Follow up on", type: "date", help: "Shows on the Overview from this day." },
+      { name: "deal_value_inr", label: "One-time revenue (₹)", type: "number", help: "Project or setup fee, once converted." },
+      { name: "monthly_value_inr", label: "Monthly revenue (₹)", type: "number", help: "Recurring fee. Counts towards MRR while converted." },
+      { name: "notes", label: "Internal notes", type: "textarea", wide: true, max: 10000 },
     ],
-    defaults: { status: "new" },
+    defaults: { status: "new", deal_value_inr: 0, monthly_value_inr: 0 },
+  },
+  spend: {
+    key: "spend",
+    table: "ad_spend",
+    label: "Ad spend",
+    singular: "spend entry",
+    description: "What you paid the ad platforms. Cost per lead is worked out from these entries.",
+    orderBy: "spend_date DESC, channel",
+    columns: [{ name: "spend_date", label: "Date" }, { name: "channel", label: "Channel" }, { name: "campaign", label: "Campaign" }, { name: "amount_inr", label: "Amount (₹)" }],
+    fields: [
+      { name: "spend_date", label: "Date", type: "date", required: true, help: "The day, or the first day of the period." },
+      { name: "channel", label: "Channel", type: "select", options: ["Google Ads", "Meta Ads", "Other"], required: true },
+      { name: "campaign", label: "Campaign", type: "text", help: "Match the utm_campaign value to see cost per campaign." },
+      { name: "amount_inr", label: "Amount in ₹", type: "number", required: true },
+    ],
+    defaults: { channel: "Google Ads" },
   },
   services: {
     key: "services",
@@ -174,7 +198,7 @@ function fieldSchema(field: FieldDef): z.ZodType {
     case "select":
       return z.enum(field.options as [string, ...string[]], { error: "Choose one" });
     case "date":
-      return z.iso.date("Choose a date");
+      return field.required ? z.iso.date("Choose a date") : z.union([z.literal(""), z.null(), z.iso.date("Choose a date")]);
     case "list": {
       const list = z.array(z.string().trim().min(1).max(500)).max(40);
       return field.required ? list.min(1, "Add at least one line") : list;

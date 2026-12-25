@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/section";
+import { LANDING_PAGES } from "@/content/landing";
 import { type NAV_LINKS, SITE } from "@/content/site";
 import type { Service, SiteSettings } from "@/content/types";
 import { whatsappLink } from "@/lib/format";
@@ -70,7 +71,12 @@ export function Footer({ links, services, settings }: { links: readonly (typeof 
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.07] pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Solutions" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.07] pt-6">
+          {LANDING_PAGES.map((page) => (
+            <Link key={page.slug} href={`/${page.slug}`} prefetch={false} className="text-xs text-slate-400 hover:text-white">{page.name}</Link>
+          ))}
+        </nav>
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/[0.07] pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {SITE.name}. Serving {SITE.markets.slice(0, 4).join(", ")} and worldwide.</p>
           <div className="flex gap-5">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>

@@ -39,7 +39,8 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
   if (!inquiry) notFound();
 
   const details: [string, string][] = [
-    ["Business", inquiry.business_name],
+    ["Business", inquiry.business_name || "—"],
+    ["Business type", (inquiry as Inquiry & { business_type?: string }).business_type || "—"],
     ["Email", inquiry.email],
     ["Phone / WhatsApp", inquiry.phone],
     ["Website", inquiry.website_url || "—"],
@@ -61,7 +62,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
       </Link>
       <AdminHeader title={inquiry.full_name} description={`${inquiry.intent === "consultation" ? "Consultation request" : "Enquiry"} · ${formatDateTime(inquiry.created_at)}`}>
         <div className="flex gap-2">
-          <a className={buttonClasses({ size: "sm" })} href={`mailto:${inquiry.email}`}>Reply by email</a>
+          {inquiry.email && <a className={buttonClasses({ size: "sm" })} href={`mailto:${inquiry.email}`}>Reply by email</a>}
           {/* wa.me needs a country code, so only offer it when the number was given with one. */}
           {inquiry.phone.startsWith("+") && (
             <a className={buttonClasses({ size: "sm", variant: "secondary" })} href={whatsappLink(inquiry.phone, `Hi ${inquiry.full_name}, thanks for contacting NEXT DIGITECH.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>

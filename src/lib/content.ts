@@ -62,9 +62,12 @@ export async function getPost(slug: string): Promise<BlogPost | undefined> {
 
 export const getSettings = cache(async (): Promise<SiteSettings> => {
   // Without a database the number comes from the environment (the export script sets it) or contact-details.ts.
-  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER };
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER;
+  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: whatsapp };
   const rows = await query<{ key: keyof SiteSettings; value: string }>("SELECT key, value FROM site_settings");
   const settings = { ...EMPTY_SETTINGS };
   for (const row of rows) if (row.key in settings) settings[row.key] = row.value;
+  // Adding a database must not make the published WhatsApp number disappear before it is typed into Settings.
+  settings.whatsapp_number ||= whatsapp;
   return settings;
 });
