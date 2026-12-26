@@ -9,8 +9,8 @@ import { INDUSTRIES } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "Industries",
-  "Digital marketing for real estate, healthcare and dental, restaurants and hospitality, e-commerce and SaaS businesses.",
+  "Digital Marketing by Industry | Next Digitech",
+  "Marketing for real estate, healthcare, dental, restaurants, e-commerce and SaaS. See how Next Digitech helps businesses like yours get more leads.",
   "/industries",
 );
 

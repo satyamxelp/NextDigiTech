@@ -9,7 +9,7 @@ import {
   EMPTY_SETTINGS,
 } from "@/content/defaults";
 import type { BlogPost, CaseStudy, PricingPlan, Service, SiteSettings, Testimonial } from "@/content/types";
-import { WHATSAPP_NUMBER } from "@/content/contact-details";
+import { FACEBOOK_URL, INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/content/contact-details";
 import { hasDatabase, query } from "./db";
 
 /*
@@ -63,11 +63,13 @@ export async function getPost(slug: string): Promise<BlogPost | undefined> {
 export const getSettings = cache(async (): Promise<SiteSettings> => {
   // Without a database the number comes from the environment (the export script sets it) or contact-details.ts.
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER;
-  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: whatsapp };
+  if (!hasDatabase()) return { ...EMPTY_SETTINGS, whatsapp_number: whatsapp, facebook_url: FACEBOOK_URL, instagram_url: INSTAGRAM_URL };
   const rows = await query<{ key: keyof SiteSettings; value: string }>("SELECT key, value FROM site_settings");
   const settings = { ...EMPTY_SETTINGS };
   for (const row of rows) if (row.key in settings) settings[row.key] = row.value;
   // Adding a database must not make the published WhatsApp number disappear before it is typed into Settings.
   settings.whatsapp_number ||= whatsapp;
+  settings.facebook_url ||= FACEBOOK_URL;
+  settings.instagram_url ||= INSTAGRAM_URL;
   return settings;
 });

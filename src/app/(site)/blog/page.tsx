@@ -5,7 +5,11 @@ import { getPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Blog", "Practical notes on lead generation, SEO, websites and automation.", "/blog");
+export const metadata = pageMetadata(
+  "Digital Marketing Blog: SEO, Ads and Leads | Next Digitech",
+  "Simple, practical guides on SEO, Google Ads, Meta Ads, lead generation and automation for growing businesses, from the Next Digitech team.",
+  "/blog",
+);
 
 export default async function BlogPage() {
   const posts = await getPosts();

@@ -5,3 +5,7 @@
  */
 export const LEAD_EMAIL = "satyamcse25@gmail.com"; // where enquiries are sent
 export const WHATSAPP_NUMBER = "+919267905099"; // shown on the website chat
+
+/** Public social pages. A link typed into Admin → Settings replaces one. */
+export const FACEBOOK_URL = "https://www.facebook.com/nextdigitech/";
+export const INSTAGRAM_URL = "https://www.instagram.com/next_digitech/";

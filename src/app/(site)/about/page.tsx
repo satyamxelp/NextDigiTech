@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "About Next Digitech: Digital Marketing Agency in India",
-  "Next Digitech is a digital marketing and technology agency connecting marketing, websites and automation into one growth system.",
+  "Meet Next Digitech, a digital marketing agency in India. We bring ads, SEO, websites and automation together to help you win more leads. Book a free call.",
   "/about",
 );
 

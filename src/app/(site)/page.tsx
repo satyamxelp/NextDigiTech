@@ -42,6 +42,7 @@ export default async function HomePage() {
         name: SITE.name,
         alternateName: ["NextDigitech", "NEXT DIGITECH", "nextdigitech.in"],
         url: home,
+        sameAs: [settings.facebook_url, settings.instagram_url, settings.linkedin_url, settings.youtube_url, settings.x_url].filter(Boolean),
         logo: `${siteUrl}/icon.png`,
         description:
           "Next Digitech is a digital marketing and technology agency in India offering Google Ads, Meta Ads, SEO, social media, websites and business automation.",
