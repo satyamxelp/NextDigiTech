@@ -160,6 +160,21 @@ export const INDUSTRIES = [
 
 export const FAQS = [
   {
+    question: "What is performance marketing?",
+    answer:
+      "Advertising that is judged by results you can count, such as enquiries, bookings and sales. We track what each one costs and move budget toward what works.",
+  },
+  {
+    question: "How soon will ads show results?",
+    answer:
+      "Ads can bring visitors within days, but the first few weeks are mostly testing. Expect a clearer picture after one to three months. Results depend on your offer, budget and competition, so we do not guarantee numbers.",
+  },
+  {
+    question: "Can a new business use performance marketing?",
+    answer:
+      "Yes, if the product or service already has some demand. We suggest starting with a small test budget and increasing it only when the cost per lead or sale makes sense for you.",
+  },
+  {
     question: "How long does SEO take?",
     answer:
       "Technical fixes can be picked up within weeks, but meaningful organic growth usually takes three to six months, and longer in competitive markets or on a new website. We report progress on rankings, traffic and enquiries each month so you can see movement along the way.",

@@ -26,10 +26,11 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-pretty text-slate-400">
             Your growth is our business. Google Ads, Meta Ads, SEO, websites and automation, run by one team.
+            For online stores, real estate, clinics and local businesses.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact?intent=consultation" size="lg">
-              Book a Free Strategy Call <ArrowRight className="size-4" aria-hidden />
+              Book a Free Audit <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
             <ButtonLink href="#services" variant="secondary" size="lg">
               Explore Our Services
