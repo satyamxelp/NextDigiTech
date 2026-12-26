@@ -5,7 +5,16 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import type { Testimonial } from "@/content/types";
 
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
-  if (!testimonials.length) return null;
+  if (!testimonials.length)
+    return (
+      <Section className="border-t border-white/[0.07]">
+        <SectionHeading eyebrow="Testimonials" title="What clients say" />
+        <div className="rounded-3xl border-2 border-dashed border-white/25 p-8 text-center">
+          <p className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">Placeholder</p>
+          <p className="mt-3 text-slate-300">Real client reviews will appear here once clients share them.</p>
+        </div>
+      </Section>
+    );
   // Real reviews sort first; once there are any, stop showing placeholders beside them.
   const real = testimonials.filter((t) => !t.is_placeholder);
   const shown = real.length ? real : testimonials;

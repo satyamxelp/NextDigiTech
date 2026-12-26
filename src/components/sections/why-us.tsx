@@ -5,7 +5,7 @@ import { WHY_US } from "@/content/site";
 
 export function WhyUs() {
   return (
-    <Section className="border-t border-white/[0.07]">
+    <Section className="theme-deep">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Why choose us</Eyebrow>

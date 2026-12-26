@@ -4,7 +4,7 @@ import { buttonClasses, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { getSettings } from "@/lib/content";
 import { whatsappLink } from "@/lib/format";
-import { SampleReport } from "./sample-report";
+import { ReportCard } from "./report-card";
 
 export async function Hero() {
   const { whatsapp_number } = await getSettings();
@@ -54,7 +54,7 @@ export async function Hero() {
           </ul>
         </div>
         <div className="animate-rise [animation-delay:150ms]">
-          <SampleReport />
+          <ReportCard />
         </div>
       </Container>
     </div>

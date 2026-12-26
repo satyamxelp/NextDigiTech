@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BudgetCalculator } from "@/components/home/budget-calculator";
 import { GrowthPillars } from "@/components/home/growth-pillars";
 import { Hero } from "@/components/home/hero";
 import { CaseStudyCards } from "@/components/sections/case-study-cards";
@@ -74,6 +75,7 @@ export default async function HomePage() {
       <Hero />
       <TrustStrip />
       <GrowthPillars />
+      <BudgetCalculator />
       <Section id="services">
         <SectionHeading eyebrow="Services" title="Everything it takes to win customers online" description="Use one service or the whole system. Each is built to feed the next." />
         <ServiceCards services={services} />

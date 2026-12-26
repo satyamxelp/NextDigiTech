@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { LeadFunnel } from "./lead-funnel";
 
 const PILLARS = [
   { title: "Strategy", points: ["Account and website audit", "Clear goals and cost per lead targets", "Competitor and keyword research"] },
@@ -33,6 +34,7 @@ export function GrowthPillars() {
         title="Spending on ads but not growing?"
         description="The problem is often not one ad. It can be the offer, the landing page, the tracking or the follow-up. We check all of them."
       />
+      <LeadFunnel />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PILLARS.map((pillar) => (
           <li key={pillar.title}>

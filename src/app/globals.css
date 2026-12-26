@@ -96,7 +96,7 @@
 
 /* Deep green bands (header, home hero, footer): the same role names, turned dark. */
 .theme-deep {
-  --color-ink-950: #063b2f;
+  --color-ink-950: #083b30;
   --color-ink-900: #0a4638;
   --color-ink-800: #0e5143;
   --color-white: #fff;
@@ -106,7 +106,8 @@
   --color-slate-500: #94b8a9;
   --color-brand-300: #a3e635;
   --color-brand-400: #a3e635;
-  background-color: #063b2f;
+  --color-accent-teal: #a3e635;
+  background-color: #083b30;
   color: var(--color-slate-300);
 }
 .theme-deep .spotlight { background-color: #fff; --color-white: #0b1f19; --color-slate-200: #1f2e3d; --color-slate-400: #4b5d73; --color-brand-300: #047857; color: #33455a; }
