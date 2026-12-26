@@ -22,6 +22,8 @@ export interface Project {
   /** Real projects only: a file in /public, and outcomes you can prove. */
   screenshot?: string;
   outcomes?: string[];
+  /** The rating the client gave, out of 5. */
+  rating?: number;
 }
 
 export interface Strategy {
@@ -47,26 +49,26 @@ const demo = (slug: string, name: string, category: Category, industry: string, 
   ({ slug, name, category, industry, services, technologies, description, steps, measures, isDemo: true });
 
 /* Client work, limited to what each client's own testimonial says. Add screenshot and outcomes when you have proof. */
-const client = (slug: string, name: string, category: Category, industry: string, services: string[], technologies: string[], description: string, steps: string[]): Project =>
-  ({ slug, name, category, industry, services, technologies, description, steps, measures: [], isDemo: false });
+const client = (slug: string, name: string, category: Category, industry: string, services: string[], technologies: string[], description: string, steps: string[], rating: number): Project =>
+  ({ slug, name, category, industry, services, technologies, description, steps, rating, measures: [], isDemo: false });
 
 export const PROJECTS: Project[] = [
   client("singh-infra-google-ads", "Singh Infra", "Google Ads", "Real Estate",
     ["Google Ads", "Landing pages", "Reporting"], ["Google Ads"],
     "Google Ads and landing page work for property enquiries.",
-    ["Improved Google Ads targeting", "Improved the landing pages", "Reported where the budget was going"]),
+    ["Improved Google Ads targeting", "Improved the landing pages", "Reported where the budget was going"], 4),
   client("adesent-meta-ads", "adesent", "Meta Ads", "E-commerce",
     ["Meta Ads", "Ad creatives", "Campaign structure"], ["Meta Ads Manager"],
     "Meta Ads work for an e-commerce brand.",
-    ["Studied the products and target audience", "Improved the advertising creatives", "Improved the campaign structure and customer journey"]),
+    ["Studied the products and target audience", "Improved the advertising creatives", "Improved the campaign structure and customer journey"], 4),
   client("ulovo-website-and-seo", "Ulovo", "Website Development", "Business website",
     ["Website development", "SEO"], ["Responsive web design"],
     "A clean, responsive business website with SEO.",
-    ["Built a responsive website", "Explained each step in plain language"]),
+    ["Built a responsive website", "Explained each step in plain language"], 4.5),
   client("shopify-store-saksham-rawat", "Shopify store for Saksham Rawat", "Shopify Development", "E-commerce",
     ["Store development", "Payment gateway", "Courier integration"], ["Shopify"],
     "A Shopify store with payments and courier delivery set up.",
-    ["Developed the store", "Integrated the payment gateway", "Integrated the courier service"]),
+    ["Developed the store", "Integrated the payment gateway", "Integrated the courier service"], 4.5),
   demo("local-seo-for-a-car-detailing-studio", "Local SEO for a car detailing studio", "SEO", "Local Business",
     ["Profile optimisation", "Service pages", "Review requests"], ["Google Business Profile", "Search Console"],
     "How we would help a studio show up when drivers nearby search for detailing.",

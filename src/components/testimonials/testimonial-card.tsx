@@ -1,5 +1,6 @@
-import { ArrowUpRight, BadgeCheck, Quote, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Quote } from "lucide-react";
 import Image from "next/image";
+import { Stars } from "@/components/ui/stars";
 import type { ClientTestimonial } from "@/content/testimonials";
 import { formatDate } from "@/lib/format";
 
@@ -16,11 +17,7 @@ export function TestimonialCard({ item }: { item: ClientTestimonial }) {
         {item.isSample && <span className="rounded-full border border-dashed border-brand-400/60 px-2.5 py-1 text-xs font-medium text-brand-300">Illustrative sample</span>}
         {item.companyLogo && !item.isSample && <Image src={item.companyLogo} alt={`${item.companyName} logo`} width={96} height={32} className="h-8 w-24 object-contain object-right" />}
       </div>
-      {!item.isSample && item.rating ? (
-        <p className="mt-3 flex gap-0.5 text-amber-200" role="img" aria-label={`Rated ${item.rating} out of 5`}>
-          {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`size-4 ${n <= item.rating! ? "fill-current" : "opacity-30"}`} aria-hidden />)}
-        </p>
-      ) : null}
+      {!item.isSample && item.rating ? <Stars rating={item.rating} className="mt-3" /> : null}
       <blockquote className="mt-4 text-[0.9375rem] leading-7 text-slate-300">“{item.review}”</blockquote>
       <figcaption className="mt-auto pt-5">
         {(item.industry || item.service) && (

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { Stars } from "@/components/ui/stars";
 import { ButtonLink } from "@/components/ui/button";
 import { cardClasses } from "@/components/ui/card";
 import type { Project } from "@/content/work";
@@ -31,6 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.industry}
       </p>
       <h3 className="mt-3 text-lg font-semibold">{project.name}</h3>
+      {project.rating && !project.isDemo ? <Stars rating={project.rating} className="mt-2" /> : null}
       <p className="mt-2 text-sm leading-6 text-slate-400">{project.description}</p>
       <p className="mt-3 text-xs text-slate-400"><span className="font-semibold text-white">Services:</span> {project.services.join(", ")}</p>
       <p className="mt-1 mb-5 text-xs text-slate-400"><span className="font-semibold text-white">Tools:</span> {project.technologies.join(", ")}</p>

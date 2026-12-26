@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/sections/final-cta";
+import { Stars } from "@/components/ui/stars";
 import { cardClasses } from "@/components/ui/card";
 import { PageHero, Section } from "@/components/ui/section";
 import { DemoTag } from "@/components/work/demo-tag";
@@ -44,6 +45,7 @@ export default async function ProjectPage({ params }: Props) {
       <Section>
         <p className="mb-6 flex flex-wrap items-center gap-4">
           {project.isDemo && <DemoTag />}
+          {project.rating && !project.isDemo ? <Stars rating={project.rating} /> : null}
           <Link href="/portfolio" className="inline-flex min-h-11 items-center text-sm font-medium text-brand-300">← All projects</Link>
         </p>
         <div className="mb-4 max-w-2xl"><ProjectVisual project={project} /></div>
