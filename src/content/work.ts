@@ -46,27 +46,27 @@ export interface Strategy {
 const demo = (slug: string, name: string, category: Category, industry: string, services: string[], technologies: string[], description: string, steps: string[], measures: string[]): Project =>
   ({ slug, name, category, industry, services, technologies, description, steps, measures, isDemo: true });
 
+/* Client work, limited to what each client's own testimonial says. Add screenshot and outcomes when you have proof. */
+const client = (slug: string, name: string, category: Category, industry: string, services: string[], technologies: string[], description: string, steps: string[]): Project =>
+  ({ slug, name, category, industry, services, technologies, description, steps, measures: [], isDemo: false });
+
 export const PROJECTS: Project[] = [
-  demo("search-campaign-for-a-dental-clinic", "Search campaign for a dental clinic", "Google Ads", "Healthcare",
-    ["Keyword research", "Search ads", "Call and form tracking"], ["Google Ads", "Google Tag Manager", "GA4"],
-    "How we would structure search ads so a clinic appears for treatment searches near it.",
-    ["Separate campaigns for implants, aligners and general dentistry", "A negative keyword list for jobs, courses and free treatment", "A booking page per treatment with call and WhatsApp buttons"],
-    ["Cost per enquiry", "Calls from ads", "Appointments booked"]),
-  demo("lead-ads-for-a-residential-project", "Lead ads for a residential project", "Meta Ads", "Real Estate",
-    ["Creative planning", "Lead forms", "Retargeting"], ["Meta Ads Manager", "Meta Pixel", "WhatsApp"],
-    "How we would reach home buyers and filter casual clicks before they reach the sales team.",
-    ["Lead form asking budget and possession timeline", "Walkthrough video and floor-plan creatives", "Retargeting people who watched or opened the form"],
-    ["Cost per qualified lead", "Site visits scheduled", "Response time"]),
-  demo("website-for-a-coaching-institute", "Website for a coaching institute", "Website Development", "Education",
-    ["Page design", "Enquiry forms", "On-page SEO"], ["Next.js", "Tailwind CSS"],
-    "How we would lay out courses, batches and fees so parents can enquire in a minute.",
-    ["One page per course with batch timings", "A short demo-class enquiry form", "Fast, readable pages on low-end phones"],
-    ["Demo-class requests", "Page speed", "Search impressions"]),
-  demo("online-store-for-a-clothing-label", "Online store for a clothing label", "Shopify Development", "E-commerce",
-    ["Store setup", "Payments and shipping", "Purchase tracking"], ["Shopify", "Razorpay", "GA4"],
-    "How we would set up a store with clear sizing, COD rules and correct sales tracking.",
-    ["Size guide and exchange policy next to the buy button", "Collections by occasion and fabric", "Test orders to verify purchase events"],
-    ["Add-to-cart rate", "Checkout completion", "Return requests"]),
+  client("singh-infra-google-ads", "Singh Infra", "Google Ads", "Real Estate",
+    ["Google Ads", "Landing pages", "Reporting"], ["Google Ads"],
+    "Google Ads and landing page work for property enquiries.",
+    ["Improved Google Ads targeting", "Improved the landing pages", "Reported where the budget was going"]),
+  client("adesent-meta-ads", "adesent", "Meta Ads", "E-commerce",
+    ["Meta Ads", "Ad creatives", "Campaign structure"], ["Meta Ads Manager"],
+    "Meta Ads work for an e-commerce brand.",
+    ["Studied the products and target audience", "Improved the advertising creatives", "Improved the campaign structure and customer journey"]),
+  client("ulovo-website-and-seo", "Ulovo", "Website Development", "Business website",
+    ["Website development", "SEO"], ["Responsive web design"],
+    "A clean, responsive business website with SEO.",
+    ["Built a responsive website", "Explained each step in plain language"]),
+  client("shopify-store-saksham-rawat", "Shopify store for Saksham Rawat", "Shopify Development", "E-commerce",
+    ["Store development", "Payment gateway", "Courier integration"], ["Shopify"],
+    "A Shopify store with payments and courier delivery set up.",
+    ["Developed the store", "Integrated the payment gateway", "Integrated the courier service"]),
   demo("local-seo-for-a-car-detailing-studio", "Local SEO for a car detailing studio", "SEO", "Local Business",
     ["Profile optimisation", "Service pages", "Review requests"], ["Google Business Profile", "Search Console"],
     "How we would help a studio show up when drivers nearby search for detailing.",

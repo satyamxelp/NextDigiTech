@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className={`flex h-full flex-col p-5 ${cardClasses}`}>
       <ProjectVisual project={project} />
       <p className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-        {project.isDemo && <DemoTag>Demo concept</DemoTag>}
+        {project.isDemo ? <DemoTag>Demo concept</DemoTag> : <span className="rounded-full bg-brand-600 px-2.5 py-1 font-medium text-[#fff]">Client project</span>}
         {project.industry}
       </p>
       <h3 className="mt-3 text-lg font-semibold">{project.name}</h3>

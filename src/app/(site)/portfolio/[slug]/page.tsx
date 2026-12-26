@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="mb-4 max-w-2xl"><ProjectVisual project={project} /></div>
         <div className="grid gap-4 md:grid-cols-2">
           <List title={project.isDemo ? "What we would do" : "What we did"} items={project.steps} />
-          <List title="What we would measure" items={project.measures} />
+          {project.measures.length > 0 && <List title="What we would measure" items={project.measures} />}
           <List title="Services" items={project.services} />
           <List title="Technologies" items={project.technologies} />
           {project.outcomes && !project.isDemo && <List title="Verified outcomes" items={project.outcomes} />}
