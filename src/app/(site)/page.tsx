@@ -10,9 +10,10 @@ import { IndustryCards } from "@/components/sections/industry-cards";
 import { PricingCards } from "@/components/sections/pricing-cards";
 import { Process } from "@/components/sections/process";
 import { ServiceCards } from "@/components/sections/service-cards";
-import { Testimonials } from "@/components/sections/testimonials";
 import { TrustStrip } from "@/components/sections/trust-strip";
 import { WhyUs } from "@/components/sections/why-us";
+import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
+import { TrustAndCta } from "@/components/testimonials/trust-and-cta";
 import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SITE } from "@/content/site";
@@ -88,6 +89,8 @@ export default async function HomePage() {
         <SectionHeading eyebrow="Industries we serve" title="Strategy shaped around how you sell" />
         <IndustryCards />
       </Section>
+      <TestimonialsSection fromDatabase={testimonials} />
+      <TrustAndCta whatsapp={settings.whatsapp_number} />
       {studies.length > 0 && (
         <Section className="border-t border-white/[0.07]">
           <SectionHeading eyebrow="Case studies" title="How we would approach it" description="Sample projects that show our thinking. They are demonstrations, not claims about past client results." />
@@ -103,7 +106,6 @@ export default async function HomePage() {
           <PricingCards plans={plans} />
         </Section>
       )}
-      <Testimonials testimonials={testimonials} />
       <Faq />
       <FinalCta />
     </>
