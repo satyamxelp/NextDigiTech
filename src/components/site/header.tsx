@@ -24,7 +24,7 @@ export function Header({ links }: { links: { href: string; label: string }[] }) 
 
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 48rem)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const close = () => setMenuPath(null);
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
     document.body.style.overflow = "hidden";
@@ -45,7 +45,7 @@ export function Header({ links }: { links: { href: string; label: string }[] }) 
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {links.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
@@ -66,7 +66,7 @@ export function Header({ links }: { links: { href: string; label: string }[] }) 
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-white md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-white lg:hidden"
             onClick={() => setMenuPath(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -86,7 +86,7 @@ export function Header({ links }: { links: { href: string; label: string }[] }) 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/[0.08] bg-ink-950 px-5 pt-4 pb-10 md:hidden"
+            className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/[0.08] bg-ink-950 px-5 pt-4 pb-10 lg:hidden"
           >
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuPath(null)} className="block border-b border-white/[0.07] py-4 text-lg text-white">

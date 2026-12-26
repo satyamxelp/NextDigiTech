@@ -24,6 +24,7 @@ export function Analytics() {
       if (href.startsWith("tel:")) track("phone_click");
       const named = target?.getAttribute("data-track");
       if (named) track(named);
+      else if (href.includes("intent=consultation")) track("book_audit_click");
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

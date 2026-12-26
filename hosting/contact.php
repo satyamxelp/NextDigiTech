@@ -82,7 +82,7 @@ if ($website !== '') {
         $errors['website_url'] = 'Enter a valid website address';
     }
 }
-if ($landing && !in_array($get('business_type'), BUSINESS_TYPES, true)) {
+if ($landing && $get('business_type') !== '' && !in_array($get('business_type'), BUSINESS_TYPES, true)) {
     $errors['business_type'] = 'Choose your business type';
 }
 if ($audit && !in_array($get('budget'), AD_BUDGETS, true)) {

@@ -9,10 +9,26 @@ import type { LandingContent } from "@/content/landing";
 import type { Item } from "@/content/landing/types";
 import { LANDING_PAGES } from "@/content/landing";
 import { SITE } from "@/content/site";
-import type { CaseStudy } from "@/content/types";
+import type { CaseStudy, Testimonial } from "@/content/types";
+import { type Category, PROJECTS } from "@/content/work";
+import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
+import { ProjectCard } from "@/components/work/project-card";
 import { formatInr, whatsappLink } from "@/lib/format";
 import { siteUrl } from "@/lib/site-url";
 import { LandingForm } from "./landing-form";
+
+const RELATED: Record<string, Category[]> = {
+  "google-ads-agency": ["Google Ads"],
+  "meta-ads-agency": ["Meta Ads"],
+  "lead-generation-agency": ["Google Ads", "Meta Ads", "Business Automation"],
+  "real-estate-lead-generation": ["Meta Ads", "Business Automation"],
+  "healthcare-digital-marketing": ["Google Ads", "SEO"],
+  "ecommerce-marketing": ["Shopify Development", "Meta Ads"],
+  "shopify-development": ["Shopify Development"],
+  "website-development-company": ["Website Development"],
+  "seo-agency": ["SEO"],
+  "business-automation": ["Business Automation"],
+};
 
 /* Server-rendered with no scroll animations, so ad visitors on phones get content immediately. */
 
@@ -45,7 +61,8 @@ const JsonLd = ({ data }: { data: object }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
 );
 
-export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingContent; whatsapp: string; phone: string; studies: CaseStudy[] }) {
+export function LandingPage({ page, whatsapp, phone, studies, testimonials }: { page: LandingContent; whatsapp: string; phone: string; studies: CaseStudy[]; testimonials: Testimonial[] }) {
+  const projects = PROJECTS.filter((item) => RELATED[page.slug]?.includes(item.category));
   const chat = whatsapp && whatsappLink(whatsapp, `Hi Next Digitech, I'd like to know about ${page.service}.`);
   const url = `${siteUrl}/${page.slug}`;
 
@@ -75,10 +92,10 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
             </p>
             <p className="mt-1 text-xs text-slate-400">{page.priceNote}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#enquire" className={buttonClasses({ size: "lg" })}>Get Free Consultation <ArrowRight className="size-4" aria-hidden /></a>
+              <a href="#enquire" data-track="book_audit_click" className={buttonClasses({ size: "lg" })}>Get a Free Marketing Audit <ArrowRight className="size-4" aria-hidden /></a>
               {chat && (
                 <a href={chat} target="_blank" rel="noopener noreferrer" className={buttonClasses({ size: "lg", variant: "secondary" })}>
-                  <WhatsAppLogo className="size-4 text-[#25D366]" /> Chat on WhatsApp
+                  <WhatsAppLogo className="size-4 text-[#25D366]" /> Talk to an Expert
                 </a>
               )}
             </div>
@@ -186,6 +203,16 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
         </Block>
       )}
 
+      <TestimonialsSection fromDatabase={testimonials} />
+
+      {projects.length > 0 && (
+        <Block title="Related projects" intro={projects.every((item) => item.isDemo) ? "Demonstration concepts that show our approach. They are not client work." : undefined}>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((item) => <li key={item.slug}><ProjectCard project={item} /></li>)}
+          </ul>
+        </Block>
+      )}
+
       <Block title="Frequently asked questions">
         <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {page.faqs.map(([question, answer]) => (
@@ -206,7 +233,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
             <h2 className="mx-auto max-w-2xl text-2xl font-semibold sm:text-4xl">{page.ctaTitle}</h2>
             <p className="mx-auto mt-3 max-w-xl text-slate-400">{page.ctaText}</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <a href="#enquire" className={buttonClasses({ size: "lg" })}>Get Free Consultation</a>
+              <a href="#enquire" data-track="book_audit_click" className={buttonClasses({ size: "lg" })}>Get a Free Marketing Audit</a>
               {phone && (
                 <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={buttonClasses({ size: "lg", variant: "secondary" })}>
                   <Phone className="size-4" aria-hidden /> Call {phone}
@@ -237,7 +264,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
             <WhatsAppLogo className="size-4 text-[#25D366]" /> WhatsApp
           </a>
         )}
-        <a href="#enquire" className={buttonClasses({}, "!h-12 !gap-1.5 !px-3 !text-[0.8125rem] whitespace-nowrap")}>Free Consultation</a>
+        <a href="#enquire" data-track="book_audit_click" className={buttonClasses({}, "!h-12 !gap-1.5 !px-3 !text-[0.8125rem] whitespace-nowrap")}>Free Audit</a>
       </div>
     </>
   );

@@ -14,12 +14,13 @@ export const revalidate = 300;
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const [services, settings, studies] = await Promise.all([getServices(), getSettings(), getCaseStudies()]);
   // The Case Studies link appears once there is a real one to show.
-  const links = NAV_LINKS.filter((link) => link.href !== "/case-studies" || studies.length > 0);
+  const links = NAV_LINKS;
   // The header carries the few pages that lead to an enquiry; the footer keeps them all.
   const headerLinks = [
     { href: "/services", label: "Services" },
     { href: "/pricing", label: "Pricing" },
-    ...(studies.length > 0 ? [{ href: "/case-studies", label: "Results" }] : []),
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/case-studies", label: studies.length > 0 ? "Results" : "Case Studies" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];

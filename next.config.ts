@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
     ? // Headers come from hosting/htaccess instead.
       { output: "export" as const, trailingSlash: true, images: { unoptimized: true } }
     : {
+        // The website page already exists under its fuller name; two copies would compete in search.
+        async redirects() {
+          return [{ source: "/website-development", destination: "/website-development-company", permanent: true }];
+        },
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];
         },

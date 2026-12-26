@@ -114,3 +114,14 @@ Use the same campaign value when you enter Ad spend, so cost per campaign lines 
 ## Editing content
 Google Ads page and prices: `src/content/landing/google-ads.ts`. Other service pages: `src/content/landing/services.ts`
 (their plans show "Custom quote" until you set a `price`).
+
+## Extra events
+
+| Event | When | Use in Google Ads |
+|---|---|---|
+| `book_audit_click` | A "Free Audit" button is pressed | Secondary |
+| `portfolio_view` | A portfolio page is opened | Do not import |
+| `case_study_view` | The case studies page is opened | Do not import |
+
+Only `generate_lead` (sent from the thank-you page after the server accepts the form) should be a primary conversion.
+

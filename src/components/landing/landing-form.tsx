@@ -8,17 +8,17 @@ import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import { newSubmissionId, saveLead } from "@/lib/lead-handoff";
-import { AD_BUDGET_OPTIONS, BUSINESS_TYPES, PROJECT_BUDGET_OPTIONS } from "@/lib/validation/options";
+import { AD_BUDGET_OPTIONS, LANDING_SERVICES, PROJECT_BUDGET_OPTIONS } from "@/lib/validation/options";
 
 /*
  * Kept light on purpose (no validation library in the bundle): this checks what it must
  * before sending, and the server validates everything again.
  */
-function check(data: { full_name: string; phone: string; business_type: string; budget: string; consent: boolean }) {
+function check(data: { full_name: string; phone: string; service: string; budget: string; consent: boolean }) {
   const errors: Record<string, string> = {};
   if (data.full_name.trim().length < 2) errors.full_name = "Please enter your name";
   if (!/^\+?[\d\s().-]+$/.test(data.phone.trim()) || data.phone.replace(/\D/g, "").length < 7) errors.phone = "Enter a valid phone number";
-  if (!data.business_type) errors.business_type = "Choose your business type";
+  if (!data.service) errors.service = "Choose a service";
   if (!data.budget) errors.budget = "Choose a budget range";
   if (!data.consent) errors.consent = "Please agree so we can reply to you";
   return errors;
@@ -41,10 +41,10 @@ export function LandingForm({ service, budget }: { service: string; budget: "adv
     const value = (name: string) => String(form.get(name) ?? "");
     const payload = {
       intent: "landing",
-      service,
+      service: value("service"),
       full_name: value("full_name"),
       phone: value("phone"),
-      business_type: value("business_type"),
+      website_url: value("website_url"),
       budget: value("budget"),
       consent: form.get("consent") === "on",
       company_fax: value("company_fax"),
@@ -72,7 +72,7 @@ export function LandingForm({ service, budget }: { service: string; budget: "adv
       });
       const result = (await response.json().catch(() => ({}))) as { id?: string; error?: string; fields?: Record<string, string> };
       if (response.ok) {
-        saveLead({ id: result.id ?? payload.submission_id ?? "", service, consultation: true, phone: payload.phone, email: "" });
+        saveLead({ id: result.id ?? payload.submission_id ?? "", service: payload.service, consultation: true, phone: payload.phone, email: "" });
         router.push("/thank-you");
         return; // stays disabled until the page changes
       }
@@ -105,7 +105,7 @@ export function LandingForm({ service, budget }: { service: string; budget: "adv
         started.current = true;
       }}
     >
-      <h2 className="text-xl font-semibold">Get your free consultation</h2>
+      <h2 className="text-xl font-semibold">Get a free marketing audit</h2>
       <div>
         <label htmlFor="full_name" className={label}>Full name</label>
         <input {...invalid("full_name")} className="field" autoComplete="name" maxLength={100} />
@@ -117,12 +117,16 @@ export function LandingForm({ service, budget }: { service: string; budget: "adv
         {error("phone")}
       </div>
       <div>
-        <label htmlFor="business_type" className={label}>Business type</label>
-        <select {...invalid("business_type")} className="field" defaultValue="">
-          <option value="" disabled>Choose one</option>
-          {BUSINESS_TYPES.map((option) => <option key={option}>{option}</option>)}
+        <label htmlFor="website_url" className={label}>Website URL (optional)</label>
+        <input {...invalid("website_url")} aria-required={false} className="field" inputMode="url" autoComplete="url" placeholder="yourbusiness.in" maxLength={300} />
+        {error("website_url")}
+      </div>
+      <div>
+        <label htmlFor="service" className={label}>Required service</label>
+        <select {...invalid("service")} className="field" defaultValue={service}>
+          {LANDING_SERVICES.map((option) => <option key={option}>{option}</option>)}
         </select>
-        {error("business_type")}
+        {error("service")}
       </div>
       <div>
         <label htmlFor="budget" className={label}>{budget === "advertising" ? "Monthly advertising budget" : "Approximate budget"}</label>
@@ -149,7 +153,7 @@ export function LandingForm({ service, budget }: { service: string; budget: "adv
       {failure && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200">{failure}</p>}
       <Button type="submit" size="lg" className="w-full" disabled={sending}>
         {sending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-        {sending ? "Sending…" : "Get My Free Consultation"}
+        {sending ? "Sending…" : "Get My Free Audit"}
         {!sending && <ArrowRight className="size-4" aria-hidden />}
       </Button>
     </form>

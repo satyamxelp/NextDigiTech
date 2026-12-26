@@ -111,13 +111,14 @@ export function fromAuditLead(lead: z.output<typeof auditLeadSchema>): ContactDa
   };
 }
 
-/** The form on the service landing pages: name, mobile, business type and budget. */
+/** The form on the service landing pages: name, mobile, website, service and budget. */
 export const landingLeadSchema = z.object({
   intent: z.literal("landing"),
   full_name: contactSchema.shape.full_name,
   phone: contactSchema.shape.phone,
-  service: z.enum(LANDING_SERVICES),
-  business_type: z.enum(BUSINESS_TYPES, { error: "Choose your business type" }),
+  service: z.enum(LANDING_SERVICES, { error: "Choose a service" }),
+  website_url: contactSchema.shape.website_url.default(""),
+  business_type: z.enum(BUSINESS_TYPES).optional(),
   budget: z.enum([...new Set([...AD_BUDGET_OPTIONS, ...PROJECT_BUDGET_OPTIONS])] as [string, ...string[]], { error: "Choose a budget range" }),
   consent: contactSchema.shape.consent,
   source_path: contactSchema.shape.source_path,
@@ -134,7 +135,6 @@ export function fromLandingLead(lead: z.output<typeof landingLeadSchema>): Conta
     budget: lead.budget as ContactData["budget"],
     business_name: "",
     email: "",
-    website_url: "",
     message: "",
     preferred_date: "",
     preferred_time: "",

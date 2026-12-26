@@ -15,6 +15,7 @@ export const NAV_LINKS = [
   { href: "/google-ads-agency", label: "Google Ads" },
   { href: "/meta-ads-agency", label: "Meta Ads" },
   { href: "/industries", label: "Industries" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },

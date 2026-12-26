@@ -19,7 +19,7 @@ describe("landing page form", () => {
     expect(lead.business_type).toBe("Dental Clinic");
   });
   it("requires each field and consent", () => {
-    for (const key of ["full_name", "phone", "business_type", "budget"]) {
+    for (const key of ["full_name", "phone", "budget"]) {
       expect(landingLeadSchema.safeParse({ ...form, [key]: "" }).success).toBe(false);
     }
     expect(landingLeadSchema.safeParse({ ...form, consent: false }).success).toBe(false);
@@ -59,10 +59,10 @@ describe("tracking and admin helpers", () => {
 });
 
 describe("landing pages", () => {
-  it("are eight, each with its own title, headline, description and questions", () => {
-    expect(LANDING_PAGES.map((page) => page.service).sort()).toEqual([...LANDING_SERVICES].sort());
+  it("cover every service, each with its own title, headline, description and questions", () => {
+    expect([...new Set(LANDING_PAGES.map((page) => page.service))].sort()).toEqual([...LANDING_SERVICES].sort());
     for (const key of ["slug", "metaTitle", "metaDescription", "headline"] as const) {
-      expect(new Set(LANDING_PAGES.map((page) => page[key])).size).toBe(8);
+      expect(new Set(LANDING_PAGES.map((page) => page[key])).size).toBe(LANDING_PAGES.length);
     }
     const questions = LANDING_PAGES.flatMap((page) => page.faqs.map(([question, answer]) => question + answer));
     expect(new Set(questions).size).toBe(questions.length);

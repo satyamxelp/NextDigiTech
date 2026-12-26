@@ -14,6 +14,7 @@ import { TrustStrip } from "@/components/sections/trust-strip";
 import { WhyUs } from "@/components/sections/why-us";
 import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
 import { TrustAndCta } from "@/components/testimonials/trust-and-cta";
+import { StrategyTeaser } from "@/components/work/strategy-teaser";
 import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SITE } from "@/content/site";
@@ -89,6 +90,7 @@ export default async function HomePage() {
         <SectionHeading eyebrow="Industries we serve" title="Strategy shaped around how you sell" />
         <IndustryCards />
       </Section>
+      {studies.length === 0 && <StrategyTeaser />}
       <TestimonialsSection fromDatabase={testimonials} />
       <TrustAndCta whatsapp={settings.whatsapp_number} />
       {studies.length > 0 && (

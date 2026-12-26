@@ -1,23 +1,30 @@
 import { CaseStudyCards } from "@/components/sections/case-study-cards";
 import { FinalCta } from "@/components/sections/final-cta";
 import { PageHero, Section } from "@/components/ui/section";
+import { StrategyList } from "@/components/work/strategy-list";
+import { TrackView } from "@/components/work/track-view";
 import { getCaseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "Case Studies",
-  "How Next Digitech approaches lead generation, local SEO and e-commerce growth.",
+  "Case Studies and Campaign Strategies",
+  "Campaign strategies for real estate, dental clinics, e-commerce, coaching and local businesses. Demonstrations are clearly labelled.",
   "/case-studies",
 );
 
 export default async function CaseStudiesPage() {
   const studies = await getCaseStudies();
-  const hasDemo = studies.some((study) => study.is_demo);
   return (
     <>
-      <PageHero eyebrow="Case studies" title="The thinking behind the work" description={hasDemo ? "Projects marked “Sample project” are demonstrations of our approach. Their figures are illustrative and are not results achieved for a client." : "A closer look at the problems we have worked on and how we approached them."} />
+      <TrackView event="case_study_view" item="case-studies" />
+      <PageHero eyebrow="Case studies" title="The thinking behind the work" description="Demonstration strategies show our approach. Client results appear only when they are real and shared with permission." />
+      {studies.length > 0 && (
+        <Section>
+          <CaseStudyCards studies={studies} />
+        </Section>
+      )}
       <Section>
-        {studies.length ? <CaseStudyCards studies={studies} /> : <p className="text-slate-400">Case studies are coming soon.</p>}
+        <StrategyList />
       </Section>
       <FinalCta />
     </>
