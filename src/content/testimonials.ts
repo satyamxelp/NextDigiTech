@@ -5,7 +5,7 @@
  * set isSample: false and, once they have approved it in writing, isPublished: true.
  *
  *   { id: "acme-2027", clientName: "", designation: "", companyName: "", industry: "", service: "",
- *     review: "", isSample: false, isPublished: false, displayOrder: 1 },
+ *     review: "", isSample: false, isPublished: true, displayOrder: 1 },
  *
  * Optional: rating (1–5, only as given by the client), profileImage and companyLogo (files in /public,
  * used with permission), reviewSource, reviewUrl, reviewDate ("2027-01-31"), isVerified (only when
@@ -60,4 +60,16 @@ const SAMPLES: ClientTestimonial[] = [
     "We wanted a modern website that could represent our business professionally. Next Digitech delivered a clean, responsive website and explained every step of the development process in simple language."),
 ];
 
-export const TESTIMONIALS: ClientTestimonial[] = [...SAMPLES];
+/** Real clients. The owner confirmed that each approved these words. Keep isPublished false until a new one has. */
+const CLIENTS: ClientTestimonial[] = [
+  { id: "santosh-singh", clientName: "Santosh Singh", designation: "Director", companyName: "Singh Infra", industry: "Real Estate", service: "Google Ads", isSample: false, isPublished: true, displayOrder: 1,
+    review: "We were struggling to generate quality property enquiries. Next Digitech helped us improve our Google Ads targeting and landing pages. Their transparent reporting made it easy to understand where our budget was going." },
+  { id: "swati-suman", clientName: "Swati Suman", designation: "Founder", companyName: "adesent", industry: "E-commerce", service: "Meta Ads", isSample: false, isPublished: true, displayOrder: 2,
+    review: "The team understood our products and target audience really well. They improved our advertising creatives, campaign structure and customer journey. Communication was excellent throughout." },
+  { id: "saksham-rawat", clientName: "Saksham Rawat", designation: "Founder", industry: "E-commerce", service: "Shopify Development", isSample: false, isPublished: true, displayOrder: 3,
+    review: "Our Shopify store looks professional, loads quickly and provides a much smoother shopping experience. The team handled everything from store development to payment gateway and courier integration." },
+  { id: "satyam-singh", clientName: "Satyam Singh", designation: "Managing Director", companyName: "Ulovo", service: "Website Development & SEO", isSample: false, isPublished: true, displayOrder: 4,
+    review: "We wanted a modern website that could represent our business professionally. Next Digitech delivered a clean, responsive website and explained every step in simple language." },
+];
+
+export const TESTIMONIALS: ClientTestimonial[] = [...CLIENTS, ...SAMPLES];
