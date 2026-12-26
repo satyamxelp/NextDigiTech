@@ -39,7 +39,7 @@ export default async function GetStartedPage() {
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-[0_30px_90px_-40px_rgb(147_51_234/0.5)]">
+        <div className="rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-[0_30px_90px_-40px_rgb(124_58_237/0.5)]">
           <LeadForm whatsapp={whatsapp_number} />
         </div>
       </main>

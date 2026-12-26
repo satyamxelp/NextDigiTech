@@ -8,13 +8,13 @@ export function GrowthSystem() {
   ];
   return (
     <svg viewBox="0 0 480 400" role="img" aria-label="A growth loop: attract, convert, follow up, improve" className="h-auto w-full">
-      <circle cx="240" cy="200" r="154" fill="none" stroke="#a855f7" strokeOpacity="0.45" strokeDasharray="3 7" />
+      <circle cx="240" cy="200" r="154" fill="none" stroke="#8b5cf6" strokeOpacity="0.45" strokeDasharray="3 7" />
       {/* Sits under the cards, so it passes behind each stage on its way round. */}
       <g className="live-orbit" style={{ transformOrigin: "240px 200px" }}>
         <circle cx="349" cy="91" r="6" fill="var(--color-brand-400)" />
-        <circle cx="349" cy="91" r="13" fill="#a855f7" fillOpacity="0.25" />
+        <circle cx="349" cy="91" r="13" fill="#8b5cf6" fillOpacity="0.25" />
       </g>
-      <circle cx="240" cy="200" r="72" fill="#7e22ce" fillOpacity="0.12" stroke="#a855f7" strokeOpacity="0.35" />
+      <circle cx="240" cy="200" r="72" fill="#6d28d9" fillOpacity="0.12" stroke="#8b5cf6" strokeOpacity="0.35" />
       <text x="240" y="196" textAnchor="middle" fill="var(--color-white)" fontSize="17" fontWeight="600">Your</text>
       <text x="240" y="218" textAnchor="middle" fill="var(--color-white)" fontSize="17" fontWeight="600">growth</text>
       {nodes.map((node) => (

@@ -5,27 +5,27 @@
    * Light theme. The names are roles, so components did not have to change:
    * "ink" is the surfaces, "white" is the strongest text colour, and slate runs from dark to light.
    */
-  --color-ink-950: #f9fafb;
+  --color-ink-950: #fffaf8;
   --color-ink-900: #ffffff;
-  --color-ink-800: #f7f4fe;
-  --color-ink-700: #ede9fe;
-  --color-white: #0f0f23;
+  --color-ink-800: #fff1ec;
+  --color-ink-700: #ffe4da;
+  --color-white: #14101f;
   --color-slate-200: #1f2937;
   --color-slate-300: #374151;
   --color-slate-400: #4b5563;
   --color-slate-500: #6b7280;
-  --color-brand-300: #7e22ce;
-  --color-brand-400: #9333ea;
-  --color-brand-500: #a855f7;
-  --color-brand-600: #9333ea;
-  --color-accent-teal: #2563eb;
+  --color-brand-300: #6d28d9;
+  --color-brand-400: #7c3aed;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-accent-teal: #c2410c;
   --color-emerald-300: #047857;
   --color-amber-100: #78350f;
   --color-amber-200: #92400e;
   --color-red-200: #991b1b;
   --color-red-300: #b91c1c;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* The device's own monospace: a second web font was 70 KB for a few small numbers. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -41,27 +41,27 @@
   html { scroll-behavior: smooth; color-scheme: light; }
   body { @apply bg-ink-950 font-sans text-slate-300 antialiased; }
   h1, h2, h3, h4 { @apply text-white tracking-tight text-balance; }
-  ::selection { background: rgb(147 51 234 / 0.45); color: #fff; }
+  ::selection { background: rgb(124 58 237 / 0.45); color: #fff; }
   :focus-visible { outline: 2px solid var(--color-brand-400); outline-offset: 3px; }
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(90deg, #db2777, #9333ea 50%, #2563eb);
+  background-image: linear-gradient(100deg, #7c3aed, #a8398f 50%, #c2410c);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility bg-gradient-brand {
-  background-image: linear-gradient(90deg, #db2777, #9333ea 50%, #2563eb);
+  background-image: linear-gradient(100deg, #7c3aed, #a8398f 50%, #c2410c);
 }
 
 /* Soft brand light behind the top of the ad pages. Still gradients, so nothing to animate or blur. */
 @utility bg-aurora {
   background-image:
-    radial-gradient(48rem 30rem at 12% 8%, rgb(236 72 153 / 0.18), transparent 70%),
-    radial-gradient(42rem 34rem at 88% 22%, rgb(59 130 246 / 0.2), transparent 70%),
-    radial-gradient(36rem 24rem at 40% 78%, rgb(147 51 234 / 0.1), transparent 70%);
+    radial-gradient(48rem 30rem at 12% 8%, rgb(249 115 22 / 0.18), transparent 70%),
+    radial-gradient(42rem 34rem at 88% 22%, rgb(124 58 237 / 0.2), transparent 70%),
+    radial-gradient(36rem 24rem at 40% 78%, rgb(124 58 237 / 0.1), transparent 70%);
   mask-image: linear-gradient(#000 60%, transparent);
 }
 
@@ -92,24 +92,16 @@
 .bg-gradient-brand, .bg-brand-600, .bg-\[\#1f9d55\] { --color-white: #fff; }
 
 /* Deep green bands (header, home hero, footer): the same role names, turned dark. */
+/* The peach bands: header, hero, footer and closing call to action. */
 .theme-deep {
-  --color-ink-950: #0f0f23;
-  --color-ink-900: #1a1a2e;
-  --color-ink-800: #23233d;
-  --color-white: #fff;
-  --color-slate-200: #eeeefa;
-  --color-slate-300: #dcdcee;
-  --color-slate-400: #b9b9d4;
-  --color-slate-500: #9a9ab8;
-  --color-brand-300: #f472b6;
-  --color-brand-400: #f472b6;
-  --color-accent-teal: #60a5fa;
-  background-color: #0f0f23;
+  --color-ink-950: #fff1ec;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #ffe9e2;
+  /* Reset: the hero sits inside a gradient frame, which turns text white. */
+  --color-white: #14101f;
+  background-color: #fff1ec;
   color: var(--color-slate-300);
 }
-/* The headline gradient, brighter so it reads on navy. */
-.theme-deep .live-shimmer { background-image: linear-gradient(90deg, #f472b6, #c084fc 25%, #60a5fa 40%, #f472b6 50%, #c084fc 75%, #60a5fa 90%, #f472b6); }
-.theme-deep .spotlight { background-color: #fff; --color-white: #0f0f23; --color-slate-200: #1f2937; --color-slate-400: #4b5563; --color-brand-300: #7e22ce; color: #374151; }
 
 /* Cards float on the pale page: white with a soft green shadow. */
 .spotlight { background-color: #fff; box-shadow: 0 18px 45px -30px rgb(4 120 87 / 0.45); }
@@ -145,7 +137,7 @@
 
 .live-drift { animation: drift 18s ease-in-out infinite; }
 .live-shimmer {
-  background-image: linear-gradient(100deg, #db2777, #9333ea 25%, #2563eb 40%, #db2777 50%, #9333ea 75%, #2563eb 90%, #db2777);
+  background-image: linear-gradient(100deg, #7c3aed, #a8398f 25%, #c2410c 40%, #7c3aed 50%, #a8398f 75%, #c2410c 90%, #7c3aed);
   background-size: 200% 100%;
   animation: shimmer 7s linear infinite;
 }

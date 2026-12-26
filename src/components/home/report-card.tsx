@@ -12,7 +12,7 @@ const CHANNELS = [
 
 export function ReportCard() {
   return (
-    <figure className="rounded-3xl border border-white/15 bg-ink-900 p-5 sm:p-7">
+    <figure className="rounded-3xl border border-white/10 bg-ink-900 p-5 shadow-[0_40px_80px_-40px_rgb(124_58_237/0.45)] sm:p-7">
       <p className="inline-block rounded-full border border-white/25 px-3 py-1 text-xs font-semibold text-slate-200">Sample report, not client results</p>
       <h2 className="mt-4 text-lg font-semibold">What each lead costs</h2>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 text-slate-300 tabular-nums">
@@ -35,7 +35,7 @@ export function ReportCard() {
             <div aria-hidden className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/10">
               <motion.div
                 data-reveal
-                className="h-full origin-left rounded-full bg-brand-400"
+                className="h-full origin-left rounded-full bg-gradient-brand"
                 style={{ width: `${(channel.cost / 500) * 100}%` }}
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}

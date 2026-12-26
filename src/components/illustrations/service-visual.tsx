@@ -1,7 +1,7 @@
 import type { ServiceIconName } from "@/content/types";
 
-const GREEN = "#a855f7";
-const TEAL = "#3b82f6";
+const GREEN = "#8b5cf6";
+const TEAL = "#f97316";
 const panel = { fill: "var(--color-ink-900)", stroke: "rgba(11,31,25,0.10)" };
 const bar = (x: number, y: number, width: number, opacity = 0.14) => (
   <rect key={`${x}-${y}`} x={x} y={y} width={width} height="7" rx="3.5" fill="#94a3b8" opacity={opacity * 2} />

@@ -4,17 +4,17 @@ import Link from "next/link";
 export function LogoMark({ className = "size-9" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-[23%] border border-brand-400/30 bg-ink-900 shadow-[0_6px_20px_-6px_rgb(168_85_247/0.6)] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[23%] border border-brand-400/30 bg-ink-900 shadow-[0_6px_20px_-6px_rgb(139_92_246/0.6)] ${className}`}
       aria-hidden
     >
       <svg viewBox="0 0 96 96" className="size-full">
         <path d="M28 70V28L68 68V26" fill="none" stroke="#c084fc" strokeWidth="6" strokeLinejoin="round" />
-        <g fill="#a855f7">
-          <circle cx="28" cy="70" r="9" fill="#ec4899" />
+        <g fill="#8b5cf6">
+          <circle cx="28" cy="70" r="9" fill="#f97316" />
           <circle cx="28" cy="28" r="9" />
           <circle cx="68" cy="68" r="9" />
         </g>
-        <circle cx="68" cy="26" r="12" fill="#3b82f6" />
+        <circle cx="68" cy="26" r="12" fill="#f97316" />
       </svg>
     </span>
   );

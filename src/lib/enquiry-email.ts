@@ -54,7 +54,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
   const table = filled
     .map(([label, value, href]) => {
       const shown = href
-        ? `<a href="${escapeHtml(href)}" style="color:#7e22ce;text-decoration:none;">${escapeHtml(value)}</a>`
+        ? `<a href="${escapeHtml(href)}" style="color:#6d28d9;text-decoration:none;">${escapeHtml(value)}</a>`
         : escapeHtml(value);
       return `<tr>
 <td style="${FONT}padding:11px 16px 11px 0;border-bottom:1px solid #e5ece9;color:#6b7c75;font-size:13px;vertical-align:top;width:112px;">${label}</td>
@@ -69,7 +69,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
     : "";
 
   const actions = [
-    data.email ? button(`mailto:${data.email}?subject=${encodeURIComponent(`Your enquiry about ${data.service}`)}`, "Reply by email", "#7e22ce", "#ffffff") : "",
+    data.email ? button(`mailto:${data.email}?subject=${encodeURIComponent(`Your enquiry about ${data.service}`)}`, "Reply by email", "#6d28d9", "#ffffff") : "",
     whatsapp ? button(whatsapp, "Message on WhatsApp", "#1f9d55", "#ffffff") : "",
     button(`tel:${data.phone.replace(/[^\d+]/g, "")}`, "Call", "#eef4f1", "#10241c"),
   ].join("");
@@ -85,7 +85,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
 <span style="${FONT}color:#ffffff;font-size:20px;font-weight:700;">Next <span style="color:#6ee7b7;">Digitech</span></span>
 </td></tr>
 <tr><td style="padding:28px 28px 8px;">
-<span style="${FONT}display:inline-block;padding:5px 12px;border-radius:999px;background:#f3e8ff;color:#7e22ce;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${kind}</span>
+<span style="${FONT}display:inline-block;padding:5px 12px;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${kind}</span>
 <h1 style="${FONT}margin:14px 0 4px;color:#10241c;font-size:24px;line-height:1.3;">${escapeHtml(data.full_name)}</h1>
 <p style="${FONT}margin:0;color:#6b7c75;font-size:15px;">${[data.business_name, data.service].filter(Boolean).map(escapeHtml).join(" &middot; ")}</p>
 </td></tr>
@@ -96,7 +96,7 @@ ${table}
 </td></tr>
 <tr><td style="padding:20px 28px 0;">
 <p style="${FONT}margin:0 0 8px;color:#6b7c75;font-size:13px;">Message</p>
-<div style="${FONT}padding:14px 16px;border-radius:12px;border-left:4px solid #a855f7;background:#f4f8f6;color:#10241c;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;">${escapeHtml(data.message || "(no message)")}</div>
+<div style="${FONT}padding:14px 16px;border-radius:12px;border-left:4px solid #8b5cf6;background:#f4f8f6;color:#10241c;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;">${escapeHtml(data.message || "(no message)")}</div>
 </td></tr>
 <tr><td style="padding:24px 28px 20px;">${actions}</td></tr>
 <tr><td style="${FONT}padding:16px 28px;border-top:1px solid #e5ece9;color:#8a9a93;font-size:12px;">Sent from the contact form on your website.</td></tr>
