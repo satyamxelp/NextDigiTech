@@ -33,6 +33,7 @@ export default async function HomePage() {
     name: SITE.name,
     description: SITE.description,
     url: siteUrl,
+    logo: `${siteUrl}/icon.png`,
     areaServed: SITE.markets,
     ...(settings.contact_email && { email: settings.contact_email }),
     ...(settings.phone && { telephone: settings.phone }),

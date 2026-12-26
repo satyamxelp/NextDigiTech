@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** An "N" drawn as connected points, ending in a brighter one. Keep in step with app/icon.svg. */
+/** An "N" drawn as connected points, ending in a brighter one. Keep in step with app/icon.png and app/favicon.ico. */
 export function LogoMark({ className = "size-9" }: { className?: string }) {
   return (
     <span
