@@ -15,7 +15,7 @@ export function BudgetCalculator() {
   return (
     <Section className="border-t border-white/[0.07]">
       <SectionHeading align="center" eyebrow="Budget calculator" title="What could your budget bring?" />
-      <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-[0_18px_45px_-30px_rgb(4_120_87/0.45)] sm:p-10">
+      <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-ink-900 p-6 shadow-[0_18px_45px_-30px_rgb(126_34_206/0.45)] sm:p-10">
         <label htmlFor="budget-range" className="flex flex-wrap items-baseline justify-between gap-2 text-slate-300">
           Monthly ad budget
           <span className="text-3xl font-semibold text-white tabular-nums">{formatInr(budget)}</span>

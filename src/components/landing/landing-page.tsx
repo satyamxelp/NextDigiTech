@@ -82,7 +82,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
               )}
             </div>
           </div>
-          <div id="enquire" className="scroll-mt-20 self-start rounded-3xl border border-brand-400/25 bg-ink-900 p-5 shadow-[0_24px_80px_-24px_rgb(16_185_129/0.35)] sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div id="enquire" className="scroll-mt-20 self-start rounded-3xl border border-brand-400/25 bg-ink-900 p-5 shadow-[0_24px_80px_-24px_rgb(147_51_234/0.35)] sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <LandingForm service={page.service} budget={page.budget} />
           </div>
           <ul className="grid content-start gap-2.5 sm:grid-cols-2 lg:col-start-1">

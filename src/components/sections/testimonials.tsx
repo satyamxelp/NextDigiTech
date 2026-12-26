@@ -4,15 +4,26 @@ import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import type { Testimonial } from "@/content/types";
 
+const PROMISES = [
+  { title: "A clear monthly report", text: "What was done, what it cost and what we will change next, in plain words." },
+  { title: "Your accounts stay yours", text: "You keep ownership of your ad accounts, website and data." },
+  { title: "A free audit first", text: "We look at your ads and website before you decide to pay for anything." },
+];
+
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
+  // Until there are real reviews, say what we commit to instead of showing an empty box.
   if (!testimonials.length)
     return (
       <Section className="border-t border-white/[0.07]">
-        <SectionHeading eyebrow="Testimonials" title="What clients say" />
-        <div className="rounded-3xl border-2 border-dashed border-white/25 p-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">Placeholder</p>
-          <p className="mt-3 text-slate-300">Real client reviews will appear here once clients share them.</p>
-        </div>
+        <SectionHeading eyebrow="Our commitment" title="What you can expect from us" />
+        <ul className="grid gap-4 md:grid-cols-3">
+          {PROMISES.map((promise) => (
+            <li key={promise.title} className={`p-7 ${cardClasses}`}>
+              <h3 className="text-lg font-semibold">{promise.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-400">{promise.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
     );
   // Real reviews sort first; once there are any, stop showing placeholders beside them.

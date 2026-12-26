@@ -108,8 +108,8 @@ function TrafficChart({ values, points, range }: { values: readonly number[]; po
           <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="size-full overflow-visible" aria-hidden>
             <defs>
               <linearGradient id="traffic-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#34d399" stopOpacity="0.28" />
-                <stop offset="1" stopColor="#34d399" stopOpacity="0" />
+                <stop offset="0" stopColor="#a855f7" stopOpacity="0.28" />
+                <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
               </linearGradient>
             </defs>
             {[0, HEIGHT / 2, HEIGHT].map((gy) => (
@@ -125,7 +125,7 @@ function TrafficChart({ values, points, range }: { values: readonly number[]; po
             <motion.path
               key={range}
               fill="none"
-              stroke="#34d399"
+              stroke="#a855f7"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -236,7 +236,7 @@ export function DemoDashboard() {
   const top = Math.max(...campaigns.map((c) => c.leads)) * 1.06;
 
   return (
-    <figure ref={ref} className="relative rounded-[1.75rem] border border-white/10 bg-ink-900/90 p-4 shadow-[0_40px_120px_-40px_rgb(16_185_129/0.45)] backdrop-blur sm:p-6">
+    <figure ref={ref} className="relative rounded-[1.75rem] border border-white/10 bg-ink-900/90 p-4 shadow-[0_40px_120px_-40px_rgb(147_51_234/0.45)] backdrop-blur sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <h2 className="text-sm font-medium">Growth overview</h2>

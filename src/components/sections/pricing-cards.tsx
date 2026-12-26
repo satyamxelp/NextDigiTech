@@ -12,7 +12,7 @@ export function PricingCards({ plans }: { plans: PricingPlan[] }) {
         {plans.map((plan, i) => (
           <li key={plan.name}>
             <Reveal delay={i * 0.07} className="h-full">
-              <article className={`relative flex h-full flex-col p-7 ${cardClasses} ${plan.highlighted ? "!border-brand-400/50 shadow-[0_30px_80px_-40px_rgb(16_185_129/0.7)]" : ""}`}>
+              <article className={`relative flex h-full flex-col p-7 ${cardClasses} ${plan.highlighted ? "!border-brand-400/50 shadow-[0_30px_80px_-40px_rgb(147_51_234/0.7)]" : ""}`}>
                 {plan.highlighted && (
                   <p className="absolute -top-3 left-7 rounded-full bg-gradient-brand px-3 py-1 text-xs font-medium text-white">Most popular</p>
                 )}
