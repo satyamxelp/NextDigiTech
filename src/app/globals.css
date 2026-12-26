@@ -44,6 +44,15 @@
   background-image: linear-gradient(100deg, var(--color-brand-600), #0f766e);
 }
 
+/* Soft brand light behind the top of the ad pages. Still gradients, so nothing to animate or blur. */
+@utility bg-aurora {
+  background-image:
+    radial-gradient(48rem 30rem at 12% 8%, rgb(16 185 129 / 0.24), transparent 70%),
+    radial-gradient(42rem 34rem at 88% 22%, rgb(20 184 166 / 0.22), transparent 70%),
+    radial-gradient(36rem 24rem at 40% 78%, rgb(190 242 100 / 0.08), transparent 70%);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
 @utility bg-grid {
   background-image:
     linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),

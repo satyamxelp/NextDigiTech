@@ -62,7 +62,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
 
       {/* 1. Hero and form. On phones the form follows the buttons; benefits come after it. */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 bg-grid [mask-image:radial-gradient(70%_90%_at_50%_0%,#000,transparent)]" />
+        <div aria-hidden className="absolute inset-0 bg-grid [mask-image:radial-gradient(80%_95%_at_50%_0%,#000,transparent)]" />
         <Container className="relative grid gap-x-12 gap-y-7 pt-8 pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:pt-14">
           <div className="lg:col-start-1">
             <p className="inline-block rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-300">{page.badge}</p>
@@ -82,7 +82,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
               )}
             </div>
           </div>
-          <div id="enquire" className="scroll-mt-20 self-start rounded-3xl border border-white/12 bg-ink-900 p-5 shadow-2xl sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div id="enquire" className="scroll-mt-20 self-start rounded-3xl border border-brand-400/25 bg-ink-900 p-5 shadow-[0_24px_80px_-24px_rgb(16_185_129/0.35)] sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <LandingForm service={page.service} budget={page.budget} />
           </div>
           <ul className="grid content-start gap-2.5 sm:grid-cols-2 lg:col-start-1">

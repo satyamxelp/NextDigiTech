@@ -14,7 +14,8 @@ export const revalidate = 300;
 export default async function LandingLayout({ children }: { children: ReactNode }) {
   const { phone, email } = await getContactDetails();
   return (
-    <>
+    <div className="relative isolate">
+      <div aria-hidden className="bg-aurora absolute inset-x-0 top-0 -z-10 h-[56rem]" />
       <a href="#main" className="sr-only z-[70] rounded-full bg-white px-4 py-2 text-ink-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
       <header className="border-b border-white/[0.08]">
         <Container className="flex h-16 items-center justify-between gap-3">
@@ -45,6 +46,6 @@ export default async function LandingLayout({ children }: { children: ReactNode 
         </Container>
       </footer>
       <Analytics />
-    </>
+    </div>
   );
 }
