@@ -94,7 +94,7 @@ export const DEFAULT_SERVICES: Service[] = [
 
 export const DEFAULT_PRICING: PricingPlan[] = [
   {
-    name: "Starter",
+    name: "Essential",
     price_inr: 9999,
     description: "For small businesses building a reliable online presence.",
     features: ["Basic SEO", "Social media management", "Monthly performance report"],
@@ -103,7 +103,7 @@ export const DEFAULT_PRICING: PricingPlan[] = [
     published: true,
   },
   {
-    name: "Growth",
+    name: "Scale",
     price_inr: 19999,
     description: "For businesses ready to generate leads from paid and organic channels.",
     features: ["Google and Meta Ads management", "SEO optimization", "Landing page optimization", "Monthly reporting"],
@@ -112,7 +112,7 @@ export const DEFAULT_PRICING: PricingPlan[] = [
     published: true,
   },
   {
-    name: "Premium",
+    name: "Complete",
     price_inr: 39999,
     description: "For companies that want one partner across the whole growth system.",
     features: ["Complete growth strategy", "Performance marketing", "SEO", "Marketing automation", "Dedicated account manager"],

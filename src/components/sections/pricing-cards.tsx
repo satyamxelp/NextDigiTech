@@ -18,7 +18,8 @@ export function PricingCards({ plans }: { plans: PricingPlan[] }) {
                 )}
                 <h3 className="text-lg font-semibold">{plan.name}</h3>
                 <p className="mt-2 min-h-12 text-sm leading-6 text-slate-400">{plan.description}</p>
-                <p className="mt-5 flex items-baseline gap-1.5">
+                <p className="mt-5 text-xs text-slate-400">Starting from</p>
+                <p className="mt-1 flex items-baseline gap-1.5">
                   <span className="text-4xl font-semibold tracking-tight text-white">{formatInr(plan.price_inr)}</span>
                   <span className="text-sm text-slate-500">/month</span>
                 </p>
