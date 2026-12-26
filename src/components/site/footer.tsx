@@ -13,7 +13,7 @@ const linkClass = "text-sm text-slate-400 transition hover:text-white";
 
 export function Footer({ links, services, settings }: { links: readonly (typeof NAV_LINKS)[number][]; services: Service[]; settings: SiteSettings }) {
   return (
-    <footer className="border-t border-white/[0.07] bg-ink-900/40">
+    <footer className="theme-deep border-t border-white/[0.07]">
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>

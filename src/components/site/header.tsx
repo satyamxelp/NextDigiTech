@@ -40,8 +40,8 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open ? "border-white/[0.08] bg-ink-950/85 backdrop-blur-xl" : "border-transparent"
+      className={`theme-deep fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? "border-white/[0.1]" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">

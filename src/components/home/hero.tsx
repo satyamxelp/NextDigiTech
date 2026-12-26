@@ -1,40 +1,38 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { FacebookLogo, GoogleLogo } from "@/components/ui/brand-logos";
-import { ButtonLink } from "@/components/ui/button";
+import { buttonClasses, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
-import { ParticleField } from "@/components/ui/particle-field";
-import { DemoDashboard } from "./demo-dashboard";
+import { getSettings } from "@/lib/content";
+import { whatsappLink } from "@/lib/format";
+import { SampleReport } from "./sample-report";
 
-export function Hero() {
+export async function Hero() {
+  const { whatsapp_number } = await getSettings();
+  const chat = whatsapp_number && whatsappLink(whatsapp_number, "Hi Next Digitech, I'd like to talk about getting more leads.");
   return (
-    <div className="relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-grid [mask-image:radial-gradient(75%_70%_at_50%_0%,#000,transparent)]" />
-      <div aria-hidden className="live-drift absolute -top-56 left-[20%] h-[30rem] w-[30rem] rounded-full bg-brand-500/25 blur-[120px]" />
-      <div aria-hidden className="live-drift absolute -top-20 right-[5%] h-80 w-80 rounded-full bg-accent-teal/25 blur-[110px] [animation-delay:-7s]" />
-      <div aria-hidden className="live-drift absolute bottom-0 left-[-5%] h-72 w-72 rounded-full bg-lime-300/10 blur-[100px] [animation-delay:-12s]" />
-      <div aria-hidden className="absolute inset-0 [mask-image:linear-gradient(transparent_4rem,#000_12rem,#000_60%,transparent)]">
-        <ParticleField />
-      </div>
+    <div className="theme-deep relative overflow-hidden">
       <Container className="relative grid items-center gap-14 pt-32 pb-20 sm:pt-40 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:pb-28">
         <div className="animate-rise">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-300">
             <span className="live-beat size-1.5 rounded-full bg-brand-400" />
             Digital marketing &amp; technology agency
           </p>
-          <h1 className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            Digital Marketing Agency for <span className="text-gradient live-shimmer">Leads, Sales and Growth</span>
+          <h1 className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
+            Get more qualified leads from Google and Meta, and <span className="text-brand-400">see what each one costs</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-pretty text-slate-400">
-            Your growth is our business. Google Ads, Meta Ads, SEO, websites and automation, run by one team.
-            For online stores, real estate, clinics and local businesses.
+            A digital marketing agency for online stores, real estate, clinics and local businesses. Ads, SEO,
+            websites and automation, run by one team.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact?intent=consultation" size="lg">
               Book a Free Audit <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            <ButtonLink href="#services" variant="secondary" size="lg">
-              Explore Our Services
-            </ButtonLink>
+            {chat && (
+              <a href={chat} target="_blank" rel="noopener noreferrer" className={buttonClasses({ size: "lg", variant: "secondary" })}>
+                <MessageCircle className="size-4 text-brand-400" aria-hidden /> WhatsApp us
+              </a>
+            )}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate-400">
             <span>We run ads on</span>
@@ -56,9 +54,7 @@ export function Hero() {
           </ul>
         </div>
         <div className="animate-rise [animation-delay:150ms]">
-          <div className="live-bob">
-            <DemoDashboard />
-          </div>
+          <SampleReport />
         </div>
       </Container>
     </div>

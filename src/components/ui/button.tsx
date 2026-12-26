@@ -5,7 +5,7 @@ const BASE =
   "inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-60";
 
 const VARIANTS = {
-  primary: "live-shine bg-gradient-brand text-white shadow-[0_8px_30px_-8px_rgb(16_185_129/0.6)] hover:brightness-110",
+  primary: "live-shine bg-cta text-cta-ink font-semibold shadow-[0_8px_30px_-10px_rgb(255_176_32/0.7)] hover:brightness-105",
   secondary: "border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08]",
   ghost: "text-slate-300 hover:bg-white/[0.06] hover:text-white",
   danger: "border border-red-400/30 text-red-300 hover:bg-red-400/10",

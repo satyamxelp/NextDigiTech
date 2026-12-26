@@ -5,7 +5,10 @@
    * Light theme. The names are roles, so components did not have to change:
    * "ink" is the surfaces, "white" is the strongest text colour, and slate runs from dark to light.
    */
-  --color-ink-950: #f7fbf9;
+  --color-ink-950: #fafaf5;
+  /* Amber is kept for the main buttons, so they are the thing that stands out. */
+  --color-cta: #ffb020;
+  --color-cta-ink: #1c1503;
   --color-ink-900: #ffffff;
   --color-ink-800: #eef7f3;
   --color-ink-700: #ddeee6;
@@ -90,6 +93,23 @@
 
 /* Text on a solid green surface stays truly white. */
 .bg-gradient-brand, .bg-brand-600, .bg-\[\#1f9d55\] { --color-white: #fff; }
+
+/* Deep green bands (header, home hero, footer): the same role names, turned dark. */
+.theme-deep {
+  --color-ink-950: #063b2f;
+  --color-ink-900: #0a4638;
+  --color-ink-800: #0e5143;
+  --color-white: #fff;
+  --color-slate-200: #eaf5ef;
+  --color-slate-300: #d5e8df;
+  --color-slate-400: #b4d0c4;
+  --color-slate-500: #94b8a9;
+  --color-brand-300: #a3e635;
+  --color-brand-400: #a3e635;
+  background-color: #063b2f;
+  color: var(--color-slate-300);
+}
+.theme-deep .spotlight { background-color: #fff; --color-white: #0b1f19; --color-slate-200: #1f2e3d; --color-slate-400: #4b5d73; --color-brand-300: #047857; color: #33455a; }
 
 /* Cards float on the pale page: white with a soft green shadow. */
 .spotlight { background-color: #fff; box-shadow: 0 18px 45px -30px rgb(4 120 87 / 0.45); }
