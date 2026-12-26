@@ -22,6 +22,8 @@ export function ParticleField({ className = "" }: { className?: string }) {
     const canvas = ref.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
+    // The dot network costs battery and scroll smoothness on phones, for little to see.
+    if (window.matchMedia("(max-width: 47.99rem)").matches) return;
 
     let dots: Dot[] = [];
     let width = 0;

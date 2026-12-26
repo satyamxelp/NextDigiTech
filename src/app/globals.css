@@ -14,7 +14,8 @@
   --color-slate-500: #7a87a1;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* The device's own monospace: a second web font was 70 KB for a few small numbers. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
@@ -138,6 +139,11 @@
 
 html[data-motion="off"] [class*="live-"],
 html[data-motion="off"] [class*="live-"]::after { animation-play-state: paused !important; }
+
+/* Phones: keep the look, skip the constant repainting of large blurred shapes. */
+@media (max-width: 47.99rem) {
+  .live-drift, .live-bob, .live-breathe { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

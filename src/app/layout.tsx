@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 import { SITE } from "@/content/site";
@@ -19,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#040a08", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={GeistSans.variable} data-scroll-behavior="smooth">
       <body>
         {/* Scroll-reveal content starts transparent; without scripts it must still be readable. */}
         <noscript>
