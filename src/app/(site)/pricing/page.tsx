@@ -6,8 +6,8 @@ import { getPricingPlans } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "Pricing",
-  "Monthly digital marketing packages from NEXT DIGITECH. Advertising budget is separate.",
+  "Digital Marketing Packages and Prices: Next Digitech",
+  "Monthly digital marketing packages from ₹9,999. Compare Essential, Scale and Complete plans. Ad budget and taxes are separate.",
   "/pricing",
 );
 

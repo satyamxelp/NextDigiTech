@@ -60,7 +60,7 @@ export function Footer({ links, services, settings }: { links: readonly (typeof 
               )}
               {settings.whatsapp_number && (
                 <li>
-                  <a href={whatsappLink(settings.whatsapp_number, "Hi NEXT DIGITECH, I'd like to talk about growing my business.")} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
+                  <a href={whatsappLink(settings.whatsapp_number, "Hi Next Digitech, I'd like to talk about growing my business.")} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
                     <MessageCircle className="size-4" aria-hidden /> WhatsApp us
                   </a>
                 </li>

@@ -2,13 +2,13 @@ import { LegalPage } from "@/components/sections/legal-page";
 import { getSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Privacy Policy", "How NEXT DIGITECH collects, uses and protects your information.", "/privacy-policy");
+export const metadata = pageMetadata("Privacy Policy", "How Next Digitech collects, uses and protects your information.", "/privacy-policy");
 
 export default async function PrivacyPage() {
   const { contact_email } = await getSettings();
   return (
     <LegalPage title="Privacy Policy" description="What we collect when you use this website, why, and the choices you have." updated="25 December 2026" email={contact_email}>
-      <p>NEXT DIGITECH (“we”, “us”) provides digital marketing and technology services. This policy covers this website and the enquiries you send through it.</p>
+      <p>Next Digitech (“we”, “us”) provides digital marketing and technology services. This policy covers this website and the enquiries you send through it.</p>
       <h2>Information we collect</h2>
       <ul>
         <li><strong>Details you give us:</strong> name, business name, email, phone or WhatsApp number, website, the service and budget you select, your preferred call time and your message.</li>

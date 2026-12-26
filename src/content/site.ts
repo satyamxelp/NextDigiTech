@@ -1,10 +1,10 @@
 export const SITE = {
-  name: "NEXT DIGITECH",
+  name: "Next Digitech",
   shortName: "Next Digitech",
   tagline: "We Turn Digital Presence Into Business Growth.",
   type: "Digital Marketing & Technology Agency",
   description:
-    "NEXT DIGITECH helps ambitious businesses generate more leads and grow revenue through performance marketing, SEO, websites and intelligent automation. Serving India, the USA, the UK, Australia and beyond.",
+    "Next Digitech helps ambitious businesses generate more leads and grow revenue through performance marketing, SEO, websites and intelligent automation. Serving India, the USA, the UK, Australia and beyond.",
   markets: ["India", "United States", "United Kingdom", "Australia", "Worldwide"],
 } as const;
 

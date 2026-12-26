@@ -2,7 +2,7 @@ import { LegalPage } from "@/components/sections/legal-page";
 import { getSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Terms & Conditions", "The terms that apply to using the NEXT DIGITECH website and services.", "/terms");
+export const metadata = pageMetadata("Terms & Conditions", "The terms that apply to using the Next Digitech website and services.", "/terms");
 
 export default async function TermsPage() {
   const { contact_email } = await getSettings();
@@ -19,7 +19,7 @@ export default async function TermsPage() {
       <h2>Your responsibilities</h2>
       <p>Clients provide accurate information, timely approvals and the rights to any material they supply, and remain responsible for the legality of their products and claims.</p>
       <h2>Intellectual property</h2>
-      <p>Website content belongs to NEXT DIGITECH or its licensors. Ownership of client deliverables is set out in the client agreement. Product names such as Google, Meta and WhatsApp are trademarks of their owners; mentioning them does not imply partnership or endorsement.</p>
+      <p>Website content belongs to Next Digitech or its licensors. Ownership of client deliverables is set out in the client agreement. Product names such as Google, Meta and WhatsApp are trademarks of their owners; mentioning them does not imply partnership or endorsement.</p>
       <h2>Liability</h2>
       <p>To the extent the law allows, we are not liable for indirect or consequential loss arising from use of this website. Nothing limits liability that cannot legally be limited.</p>
       <h2>Governing law</h2>

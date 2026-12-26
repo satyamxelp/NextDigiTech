@@ -20,7 +20,7 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
   const submission = useRef("");
   const started = useRef(false);
 
-  const chat = whatsapp ? whatsappLink(whatsapp, "Hi NEXT DIGITECH, I saw your ad and I'd like to talk about growing my business.") : "";
+  const chat = whatsapp ? whatsappLink(whatsapp, "Hi Next Digitech, I saw your ad and I'd like to talk about growing my business.") : "";
   const chatButton = chat && (
     <a href={chat} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-400/60">
       <MessageCircle className="size-4.5 text-brand-400" aria-hidden /> Message us on WhatsApp

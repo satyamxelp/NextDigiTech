@@ -45,7 +45,7 @@ const JsonLd = ({ data }: { data: object }) => (
 );
 
 export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingContent; whatsapp: string; phone: string; studies: CaseStudy[] }) {
-  const chat = whatsapp && whatsappLink(whatsapp, `Hi NEXT DIGITECH, I'd like to know about ${page.service}.`);
+  const chat = whatsapp && whatsappLink(whatsapp, `Hi Next Digitech, I'd like to know about ${page.service}.`);
   const url = `${siteUrl}/${page.slug}`;
 
   return (

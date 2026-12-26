@@ -10,7 +10,7 @@ export const GOOGLE_ADS: LandingContent = {
   metaDescription:
     "Google Ads management from ₹7,999/month for Indian businesses: conversion tracking, keyword control and monthly reports. Ad spend is separate. Free account audit.",
   badge: "Google Ads Management for Growing Businesses",
-  headline: "Get More Customers With Google Ads",
+  headline: "Google Ads Agency in India for Small and Medium Businesses",
   subheadline:
     "Generate qualified leads, enquiries and bookings with professionally managed Google Ads campaigns designed around your business goals.",
   benefits: [

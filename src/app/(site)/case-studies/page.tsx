@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Case Studies",
-  "How NEXT DIGITECH approaches lead generation, local SEO and e-commerce growth.",
+  "How Next Digitech approaches lead generation, local SEO and e-commerce growth.",
   "/case-studies",
 );
 

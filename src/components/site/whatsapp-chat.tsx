@@ -68,7 +68,7 @@ export function WhatsAppChat({ number }: { number: string }) {
     setName("");
   };
 
-  const summary = [`Hi NEXT DIGITECH, I'm ${name}.`, `Service: ${service}`, `Monthly budget: ${budget}`, SOURCE_LINE].join("\n");
+  const summary = [`Hi Next Digitech, I'm ${name}.`, `Service: ${service}`, `Monthly budget: ${budget}`, SOURCE_LINE].join("\n");
   const action = "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110";
 
   return (
@@ -77,7 +77,7 @@ export function WhatsAppChat({ number }: { number: string }) {
         <div
           ref={panel}
           role="dialog"
-          aria-label="Chat with NEXT DIGITECH"
+          aria-label="Chat with Next Digitech"
           tabIndex={-1}
           onKeyDown={(event) => event.key === "Escape" && close()}
           className="animate-rise fixed right-5 bottom-22 z-50 flex max-h-[min(34rem,calc(100dvh-8rem))] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-white/12 bg-ink-900 shadow-2xl shadow-black/60 outline-none"

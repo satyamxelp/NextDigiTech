@@ -21,12 +21,11 @@ export function Hero() {
             <span className="live-beat size-1.5 rounded-full bg-brand-400" />
             Digital marketing &amp; technology agency
           </p>
-          <h1 className="mt-6 text-5xl font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl lg:leading-[1.04]">
-            Your Growth Is <span className="text-gradient live-shimmer">Our Business.</span>
+          <h1 className="mt-6 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+            Digital Marketing Agency for <span className="text-gradient live-shimmer">Leads, Sales and Growth</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-pretty text-slate-400">
-            We help ambitious businesses generate more leads, increase revenue, and scale faster through performance
-            marketing, SEO, and intelligent technology.
+            Your growth is our business. Google Ads, Meta Ads, SEO, websites and automation, run by one team.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact?intent=consultation" size="lg">

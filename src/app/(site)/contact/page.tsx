@@ -6,13 +6,14 @@ import { PrefilledContactForm } from "@/components/contact/prefilled-contact-for
 import { SocialLinks } from "@/components/site/social-links";
 import { Card } from "@/components/ui/card";
 import { PageHero, Section } from "@/components/ui/section";
+import { getContactDetails } from "@/lib/contact-info";
 import { getPricingPlans, getSettings } from "@/lib/content";
 import { whatsappLink } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Contact Us",
-  "Send an enquiry or book a free strategy call with NEXT DIGITECH.",
+  "Send an enquiry or book a free strategy call with Next Digitech.",
   "/contact",
 );
 
@@ -29,8 +30,8 @@ function Channel({ href, icon, label, value, external }: { href: string; icon: R
 }
 
 export default async function ContactPage() {
-  const [settings, plans] = await Promise.all([getSettings(), getPricingPlans()]);
-  const hasChannels = settings.contact_email || settings.whatsapp_number || settings.phone;
+  const [settings, plans, { phone, email }] = await Promise.all([getSettings(), getPricingPlans(), getContactDetails()]);
+  const hasChannels = email || settings.whatsapp_number || phone;
 
   return (
     <>
@@ -47,14 +48,10 @@ export default async function ContactPage() {
               <>
                 <h2 className="text-lg font-semibold">Prefer to reach us directly?</h2>
                 {settings.whatsapp_number && (
-                  <Channel external href={whatsappLink(settings.whatsapp_number, "Hi NEXT DIGITECH, I'd like to talk about growing my business.")} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Chat with us" />
+                  <Channel external href={whatsappLink(settings.whatsapp_number, "Hi Next Digitech, I'd like to talk about growing my business.")} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Chat with us" />
                 )}
-                {settings.contact_email && (
-                  <Channel href={`mailto:${settings.contact_email}`} icon={<Mail className="size-5" />} label="Business email" value={settings.contact_email} />
-                )}
-                {settings.phone && (
-                  <Channel href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`} icon={<Phone className="size-5" />} label="Phone" value={settings.phone} />
-                )}
+                {email && <Channel href={`mailto:${email}`} icon={<Mail className="size-5" />} label="Business email" value={email} />}
+                {phone && <Channel href={`tel:${phone.replace(/[^\d+]/g, "")}`} icon={<Phone className="size-5" />} label="Phone" value={phone} />}
               </>
             )}
             {settings.booking_url && (

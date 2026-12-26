@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Services",
-  "Performance marketing, SEO, social media, website development and business automation from NEXT DIGITECH.",
+  "Performance marketing, SEO, social media, website development and business automation from Next Digitech.",
   "/services",
 );
 

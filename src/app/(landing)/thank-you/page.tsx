@@ -20,7 +20,7 @@ export default async function ThankYouPage() {
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {settings.whatsapp_number && (
-          <a className={buttonClasses({ size: "lg" })} href={whatsappLink(settings.whatsapp_number, "Hi NEXT DIGITECH, I have just sent an enquiry.")} target="_blank" rel="noopener noreferrer">
+          <a className={buttonClasses({ size: "lg" })} href={whatsappLink(settings.whatsapp_number, "Hi Next Digitech, I have just sent an enquiry.")} target="_blank" rel="noopener noreferrer">
             Chat on WhatsApp
           </a>
         )}

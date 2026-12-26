@@ -76,7 +76,7 @@ function menu(string $to): void
         'type' => 'interactive',
         'interactive' => [
             'type' => 'list',
-            'body' => ['text' => "Hi! Welcome to NEXT DIGITECH. I'm an automated assistant.\n\nWhat would you like help with? Type *agent* at any time to ask for a person."],
+            'body' => ['text' => "Hi! Welcome to Next Digitech. I'm an automated assistant.\n\nWhat would you like help with? Type *agent* at any time to ask for a person."],
             'action' => ['button' => 'See services', 'sections' => [['title' => 'Services', 'rows' => $rows]]],
         ],
     ]);

@@ -4,12 +4,11 @@ import { Process } from "@/components/sections/process";
 import { WhyUs } from "@/components/sections/why-us";
 import { Card } from "@/components/ui/card";
 import { Eyebrow, PageHero, Section } from "@/components/ui/section";
-import { SITE } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "About Us",
-  "NEXT DIGITECH is a digital marketing and technology agency connecting marketing, websites and automation into one growth system.",
+  "About Next Digitech: Digital Marketing Agency in India",
+  "Next Digitech is a digital marketing and technology agency connecting marketing, websites and automation into one growth system.",
   "/about",
 );
 
@@ -22,7 +21,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About us" title={SITE.tagline} description="We are a digital marketing and technology agency for ambitious businesses in India, the USA, the UK, Australia and beyond." />
+      <PageHero eyebrow="About us" title="About Next Digitech" description="We are a digital marketing and technology agency for ambitious businesses in India, the USA, the UK, Australia and beyond." />
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>

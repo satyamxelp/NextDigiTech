@@ -12,7 +12,7 @@ export default async function LoginPage() {
       <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-ink-900 p-8">
         <LogoMark className="size-10" />
         <h1 className="mt-6 text-2xl font-semibold">Admin sign in</h1>
-        <p className="mt-2 mb-7 text-sm text-slate-400">NEXT DIGITECH staff only.</p>
+        <p className="mt-2 mb-7 text-sm text-slate-400">Next Digitech staff only.</p>
         <LoginForm />
       </div>
     </main>

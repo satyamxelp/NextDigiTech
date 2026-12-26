@@ -182,7 +182,7 @@ export const RESOURCES: Record<string, ResourceDef> = {
       { name: "published_at", label: "Publish date", type: "date", required: true },
       published,
     ],
-    defaults: { author: "NEXT DIGITECH", published: false },
+    defaults: { author: "Next Digitech", published: false },
   },
 };
 

@@ -14,9 +14,14 @@ import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { SITE } from "@/content/site";
 import { getCaseStudies, getPricingPlans, getServices, getSettings, getTestimonials } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMetadata(
+  "Next Digitech: Digital Marketing Agency in India",
+  "Next Digitech helps businesses win more leads with Google Ads, Meta Ads, SEO, websites and automation. Packages from ₹9,999/month. Book a free strategy call.",
+  "/",
+);
 
 export default async function HomePage() {
   const [services, plans, studies, testimonials, settings] = await Promise.all([
@@ -27,16 +32,32 @@ export default async function HomePage() {
     getSettings(),
   ]);
 
-  const organization = {
+  const home = `${siteUrl}/`;
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: SITE.name,
-    description: SITE.description,
-    url: siteUrl,
-    logo: `${siteUrl}/icon.png`,
-    areaServed: SITE.markets,
-    ...(settings.contact_email && { email: settings.contact_email }),
-    ...(settings.phone && { telephone: settings.phone }),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${home}#organization`,
+        name: SITE.name,
+        alternateName: ["NextDigitech", "NEXT DIGITECH", "nextdigitech.in"],
+        url: home,
+        logo: `${siteUrl}/icon.png`,
+        description:
+          "Next Digitech is a digital marketing and technology agency in India offering Google Ads, Meta Ads, SEO, social media, websites and business automation.",
+        telephone: settings.phone || "+91-92679-05099",
+        ...(settings.contact_email && { email: settings.contact_email }),
+        areaServed: SITE.markets.filter((market) => market !== "Worldwide"),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${home}#website`,
+        name: SITE.name,
+        alternateName: ["NextDigitech", "nextdigitech.in"],
+        url: home,
+        publisher: { "@id": `${home}#organization` },
+      },
+    ],
   };
 
   return (
@@ -44,7 +65,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         // "<" is escaped so admin-entered settings cannot close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <Hero />
       <TrustStrip />

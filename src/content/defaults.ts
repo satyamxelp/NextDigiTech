@@ -228,7 +228,7 @@ A visitor who clicked for one service should not have to hunt for it on your hom
 ## 5. Someone responds quickly
 
 Decide who replies, how fast, and what happens after office hours. An automated WhatsApp acknowledgement is a good start.`,
-    author: "NEXT DIGITECH",
+    author: "Next Digitech",
     published_at: "2026-12-01",
     published: true,
   },
@@ -253,7 +253,7 @@ Ask every customer, not only happy ones, never offer incentives, and reply to wh
 ## Give each service a page
 
 A single "Services" page rarely ranks for specific searches. Write one clear page per service you want to be found for.`,
-    author: "NEXT DIGITECH",
+    author: "Next Digitech",
     published_at: "2026-11-18",
     published: true,
   },

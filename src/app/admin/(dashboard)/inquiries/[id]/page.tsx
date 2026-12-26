@@ -65,7 +65,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
           {inquiry.email && <a className={buttonClasses({ size: "sm" })} href={`mailto:${inquiry.email}`}>Reply by email</a>}
           {/* wa.me needs a country code, so only offer it when the number was given with one. */}
           {inquiry.phone.startsWith("+") && (
-            <a className={buttonClasses({ size: "sm", variant: "secondary" })} href={whatsappLink(inquiry.phone, `Hi ${inquiry.full_name}, thanks for contacting NEXT DIGITECH.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a className={buttonClasses({ size: "sm", variant: "secondary" })} href={whatsappLink(inquiry.phone, `Hi ${inquiry.full_name}, thanks for contacting Next Digitech.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           )}
         </div>
       </AdminHeader>

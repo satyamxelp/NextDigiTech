@@ -9,7 +9,7 @@ import { getSettings } from "@/lib/content";
 // The page your ads point to: one message, one short form, no menu. Kept out of search results.
 export const metadata: Metadata = {
   title: "Free Strategy Call",
-  description: "Tell us your name, number and what you need. NEXT DIGITECH will get in touch for a free strategy call.",
+  description: "Tell us your name, number and what you need. Next Digitech will get in touch for a free strategy call.",
   robots: { index: false, follow: true },
 };
 
@@ -44,7 +44,7 @@ export default async function GetStartedPage() {
         </div>
       </main>
       <footer className="relative mx-auto max-w-5xl px-5 pb-8 text-center text-xs text-slate-500">
-        © NEXT DIGITECH · <Link href="/privacy-policy" className="hover:text-white">Privacy</Link> ·{" "}
+        © Next Digitech · <Link href="/privacy-policy" className="hover:text-white">Privacy</Link> ·{" "}
         <Link href="/terms" className="hover:text-white">Terms</Link>
       </footer>
       <Analytics />

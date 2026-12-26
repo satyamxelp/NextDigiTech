@@ -65,7 +65,7 @@ export function enquiryEmail(data: ContactData): { subject: string; html: string
 
   // WhatsApp links need the country code, so only offer one when the visitor typed it.
   const whatsapp = data.phone.startsWith("+")
-    ? `https://wa.me/${data.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${data.full_name}, this is NEXT DIGITECH. Thank you for your enquiry about ${data.service}.`)}`
+    ? `https://wa.me/${data.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${data.full_name}, this is Next Digitech. Thank you for your enquiry about ${data.service}.`)}`
     : "";
 
   const actions = [
