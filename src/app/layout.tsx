@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | Digital Marketing & Technology Agency`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
+  // Proves ownership to Google Search Console. Keep it, or verification is lost.
+  verification: { google: "AKa-7V02Gj91U9GSGZS0FTwxAoXPWlWAMUIGAAH3XnA" },
   openGraph: { type: "website", siteName: SITE.name, locale: "en_GB" },
   twitter: { card: "summary_large_image" },
 };
