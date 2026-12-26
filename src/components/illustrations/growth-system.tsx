@@ -11,16 +11,16 @@ export function GrowthSystem() {
       <circle cx="240" cy="200" r="154" fill="none" stroke="#34d399" strokeOpacity="0.45" strokeDasharray="3 7" />
       {/* Sits under the cards, so it passes behind each stage on its way round. */}
       <g className="live-orbit" style={{ transformOrigin: "240px 200px" }}>
-        <circle cx="349" cy="91" r="6" fill="#6ee7b7" />
+        <circle cx="349" cy="91" r="6" fill="var(--color-brand-400)" />
         <circle cx="349" cy="91" r="13" fill="#34d399" fillOpacity="0.25" />
       </g>
       <circle cx="240" cy="200" r="72" fill="#059669" fillOpacity="0.12" stroke="#34d399" strokeOpacity="0.35" />
-      <text x="240" y="196" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="600">Your</text>
-      <text x="240" y="218" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="600">growth</text>
+      <text x="240" y="196" textAnchor="middle" fill="var(--color-white)" fontSize="17" fontWeight="600">Your</text>
+      <text x="240" y="218" textAnchor="middle" fill="var(--color-white)" fontSize="17" fontWeight="600">growth</text>
       {nodes.map((node) => (
         <g key={node.title}>
-          <rect x={node.x - 76} y={node.y - 30} width="152" height="60" rx="16" fill="#0c1915" stroke="rgba(255,255,255,0.14)" />
-          <text x={node.x} y={node.y - 4} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600">{node.title}</text>
+          <rect x={node.x - 76} y={node.y - 30} width="152" height="60" rx="16" fill="var(--color-ink-900)" stroke="rgb(11 31 25 / 0.14)" />
+          <text x={node.x} y={node.y - 4} textAnchor="middle" fill="var(--color-white)" fontSize="14" fontWeight="600">{node.title}</text>
           <text x={node.x} y={node.y + 15} textAnchor="middle" fill="#94a3b8" fontSize="11">{node.note}</text>
         </g>
       ))}

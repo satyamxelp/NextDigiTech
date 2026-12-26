@@ -5,6 +5,8 @@ export const SITE = {
   type: "Digital Marketing & Technology Agency",
   description:
     "Next Digitech helps ambitious businesses generate more leads and grow revenue through performance marketing, SEO, websites and intelligent automation. Serving India, the USA, the UK, Australia and beyond.",
+  city: "Delhi",
+  founded: "2024",
   markets: ["India", "United States", "United Kingdom", "Australia", "Worldwide"],
 } as const;
 

@@ -1,17 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #040a08;
-  --color-ink-900: #07110e;
-  --color-ink-800: #0c1915;
-  --color-ink-700: #142922;
-  --color-brand-300: #6ee7b7;
-  --color-brand-400: #34d399;
+  /*
+   * Light theme. The names are roles, so components did not have to change:
+   * "ink" is the surfaces, "white" is the strongest text colour, and slate runs from dark to light.
+   */
+  --color-ink-950: #f7fbf9;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #eef7f3;
+  --color-ink-700: #ddeee6;
+  --color-white: #0b1f19;
+  --color-slate-200: #1f2e3d;
+  --color-slate-300: #33455a;
+  --color-slate-400: #4b5d73;
+  --color-slate-500: #64748b;
+  --color-brand-300: #047857;
+  --color-brand-400: #059669;
   --color-brand-500: #10b981;
   --color-brand-600: #047857;
-  --color-accent-teal: #14b8a6;
-  /* Lifted from Tailwind's default so small grey text stays readable on the near-black background. */
-  --color-slate-500: #7a87a1;
+  --color-accent-teal: #0d9488;
+  --color-emerald-300: #047857;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   /* The device's own monospace: a second web font was 70 KB for a few small numbers. */
@@ -26,7 +38,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; color-scheme: dark; }
+  html { scroll-behavior: smooth; color-scheme: light; }
   body { @apply bg-ink-950 font-sans text-slate-300 antialiased; }
   h1, h2, h3, h4 { @apply text-white tracking-tight text-balance; }
   ::selection { background: rgb(16 185 129 / 0.45); color: #fff; }
@@ -34,7 +46,7 @@
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-brand-400), #bef264 95%);
+  background-image: linear-gradient(100deg, var(--color-brand-400), #0d9488 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -63,18 +75,24 @@
 @utility field {
   width: 100%;
   border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  background-color: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(11 31 25 / 0.16);
+  background-color: #fff;
   padding: 0.7rem 0.9rem;
   font-size: 0.9375rem;
-  color: #fff;
+  color: var(--color-white);
   transition: border-color 0.15s, background-color 0.15s;
-  &::placeholder { color: rgb(148 163 184 / 0.65); }
-  &:hover { border-color: rgb(255 255 255 / 0.22); }
-  &:focus { border-color: var(--color-brand-400); background-color: rgb(255 255 255 / 0.055); }
+  &::placeholder { color: rgb(100 116 139 / 0.75); }
+  &:hover { border-color: rgb(11 31 25 / 0.3); }
+  &:focus { border-color: var(--color-brand-400); background-color: #fff; }
   &[aria-invalid="true"] { border-color: #f87171; }
   & option { background-color: var(--color-ink-800); }
 }
+
+/* Text on a solid green surface stays truly white. */
+.bg-gradient-brand, .bg-brand-600, .bg-\[\#1f9d55\] { --color-white: #fff; }
+
+/* Cards float on the pale page: white with a soft green shadow. */
+.spotlight { background-color: #fff; box-shadow: 0 18px 45px -30px rgb(4 120 87 / 0.45); }
 
 /* Room for the mobile action bar on landing pages; the cookie banner sits above it. */
 @media (max-width: 47.99rem) { html:has([data-sticky-bar]) { --sticky-bar: 4.75rem; } }
@@ -107,7 +125,7 @@
 
 .live-drift { animation: drift 18s ease-in-out infinite; }
 .live-shimmer {
-  background-image: linear-gradient(100deg, var(--color-brand-400), #bef264 25%, var(--color-accent-teal) 40%, var(--color-brand-400) 50%, #bef264 75%, var(--color-accent-teal) 90%, var(--color-brand-400));
+  background-image: linear-gradient(100deg, var(--color-brand-400), #0d9488 25%, #65a30d 40%, var(--color-brand-400) 50%, #0d9488 75%, #65a30d 90%, var(--color-brand-400));
   background-size: 200% 100%;
   animation: shimmer 7s linear infinite;
 }

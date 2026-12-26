@@ -14,7 +14,7 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
           <circle cx="28" cy="28" r="9" />
           <circle cx="68" cy="68" r="9" />
         </g>
-        <circle cx="68" cy="26" r="12" fill="#bef264" />
+        <circle cx="68" cy="26" r="12" fill="#84cc16" />
       </svg>
     </span>
   );

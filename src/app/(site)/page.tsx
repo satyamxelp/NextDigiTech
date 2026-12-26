@@ -42,6 +42,8 @@ export default async function HomePage() {
         name: SITE.name,
         alternateName: ["NextDigitech", "NEXT DIGITECH", "nextdigitech.in"],
         url: home,
+        foundingDate: SITE.founded,
+        address: { "@type": "PostalAddress", addressLocality: SITE.city, addressCountry: "IN" },
         sameAs: [settings.facebook_url, settings.instagram_url, settings.linkedin_url, settings.youtube_url, settings.x_url].filter(Boolean),
         logo: `${siteUrl}/icon.png`,
         description:
