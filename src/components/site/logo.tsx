@@ -1,14 +1,20 @@
 import Link from "next/link";
 
-/** An "N" whose last stroke carries on upward into an arrow. Keep in step with app/icon.svg. */
+/** An "N" drawn as connected points, ending in a brighter one. Keep in step with app/icon.svg. */
 export function LogoMark({ className = "size-9" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-[28%] bg-linear-to-br from-brand-300 via-brand-400 to-accent-teal shadow-[0_6px_20px_-6px_rgb(52_211_153/0.7)] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[23%] border border-brand-400/30 bg-ink-900 shadow-[0_6px_20px_-6px_rgb(52_211_153/0.6)] ${className}`}
       aria-hidden
     >
-      <svg viewBox="0 0 36 36" className="size-full">
-        <path d="M9.5 26.5V12l13 13.5V10M17.5 15l5-5 5 5" fill="none" stroke="#04130e" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 96 96" className="size-full">
+        <path d="M28 70V28L68 68V26" fill="none" stroke="#10b981" strokeWidth="6" strokeLinejoin="round" />
+        <g fill="#34d399">
+          <circle cx="28" cy="70" r="9" />
+          <circle cx="28" cy="28" r="9" />
+          <circle cx="68" cy="68" r="9" />
+        </g>
+        <circle cx="68" cy="26" r="12" fill="#bef264" />
       </svg>
     </span>
   );
