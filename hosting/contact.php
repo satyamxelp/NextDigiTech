@@ -52,7 +52,8 @@ if ($get('company_fax') !== '') {
 // The short form on the ad landing page asks only for name, phone and service.
 // Service landing pages ask for name, phone, business type and budget.
 $landing = $get('intent') === 'landing';
-$quick = $get('intent') === 'quick' || $landing;
+$audit = $get('intent') === 'audit';
+$quick = $get('intent') === 'quick' || $landing || $audit;
 
 $errors = [];
 foreach (['full_name' => ['name', 100], 'business_name' => ['business name', 140]] as $field => [$label, $max]) {
@@ -84,6 +85,9 @@ if ($website !== '') {
 if ($landing && !in_array($get('business_type'), BUSINESS_TYPES, true)) {
     $errors['business_type'] = 'Choose your business type';
 }
+if ($audit && !in_array($get('budget'), AD_BUDGETS, true)) {
+    $errors['budget'] = 'Choose a budget range';
+}
 if ($landing && !in_array($get('budget'), array_merge(AD_BUDGETS, PROJECT_BUDGETS), true)) {
     $errors['budget'] = 'Choose a budget range';
 }
@@ -96,7 +100,7 @@ if (!$quick && !in_array($get('budget'), BUDGETS, true)) {
 if ($length($get('message')) > 3000) {
     $errors['message'] = 'Please keep this under 3,000 characters';
 }
-if (!in_array($get('intent'), ['general', 'consultation', 'quick', 'landing'], true)) {
+if (!in_array($get('intent'), ['general', 'consultation', 'quick', 'landing', 'audit'], true)) {
     $errors['intent'] = 'Choose what you would like to do';
 }
 if ($get('preferred_date') !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $get('preferred_date'))) {
@@ -133,7 +137,7 @@ function nd_campaign($attribution): string
 }
 
 $lead = [
-    'source' => $quick ? ($landing ? 'Landing page' : 'Ad landing page') : ($get('intent') === 'consultation' ? 'Consultation request' : 'Contact form'),
+    'source' => $audit ? 'Consultation request' : ($quick ? ($landing ? 'Landing page' : 'Ad landing page') : ($get('intent') === 'consultation' ? 'Consultation request' : 'Contact form')),
     'name' => $get('full_name'),
     'business' => $get('business_name') ?: $get('business_type'),
     'email' => $get('email'),

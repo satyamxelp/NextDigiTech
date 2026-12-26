@@ -7,7 +7,7 @@ import { createInquiry } from "@/lib/leads";
 import { allowInMemory } from "@/lib/memory-limit";
 import { emailEnquiry, whatsappAlert } from "@/lib/notify";
 import { allowRequest } from "@/lib/rate-limit";
-import { contactSchema, fieldErrors, fromLandingLead, fromQuickLead, landingLeadSchema, quickLeadSchema } from "@/lib/validation/contact";
+import { auditLeadSchema, contactSchema, fieldErrors, fromAuditLead, fromLandingLead, fromQuickLead, landingLeadSchema, quickLeadSchema } from "@/lib/validation/contact";
 
 // Without a database, remembers recently delivered forms so a retry does not email you twice.
 const delivered = new Set<string>();
@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   const intent = (body as { intent?: unknown }).intent;
   const schema =
     intent === "quick" ? quickLeadSchema.transform(fromQuickLead)
+    : intent === "audit" ? auditLeadSchema.transform(fromAuditLead)
     : intent === "landing" ? landingLeadSchema.transform(fromLandingLead)
     : contactSchema;
   const parsed = schema.safeParse(body);

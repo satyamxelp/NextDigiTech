@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, MessageCircle, Send, X } from "lucide-react";
+import { ArrowRight, Send, X } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/brand-logos";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { whatsappLink } from "@/lib/format";
@@ -71,6 +72,36 @@ export function WhatsAppChat({ number }: { number: string }) {
   const summary = [`Hi Next Digitech, I'm ${name}.`, `Service: ${service}`, `Monthly budget: ${budget}`, SOURCE_LINE].join("\n");
   const action = "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110";
 
+  // Never sit on top of something the visitor may want to press.
+  const [covering, setCovering] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const button = toggle.current;
+      if (!button) return;
+      const size = button.offsetWidth;
+      const margin = 20; // right-5 and bottom-5
+      const box = { left: window.innerWidth - margin - size, top: window.innerHeight - margin - size, right: window.innerWidth - margin, bottom: window.innerHeight - margin };
+      const targets = document.querySelectorAll("main a, main button, main input, main select, main textarea, main summary, footer");
+      setCovering(
+        Array.from(targets).some((target) => {
+          const r = target.getBoundingClientRect();
+          return r.width > 0 && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom;
+        }),
+      );
+    };
+    const queue = () => (frame ||= requestAnimationFrame(check));
+    queue();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  });
+
   return (
     <>
       {open && (
@@ -84,13 +115,13 @@ export function WhatsAppChat({ number }: { number: string }) {
         >
           <div className="flex items-center gap-3 border-b border-white/10 bg-ink-800 px-4 py-3">
             <span className="inline-flex size-9 items-center justify-center rounded-full bg-[#1f9d55] text-white">
-              <MessageCircle className="size-4.5" aria-hidden />
+              <WhatsAppLogo className="size-4.5" />
             </span>
             <span className="leading-tight">
               <span className="block text-sm font-semibold text-white">Next Digitech assistant</span>
               <span className="block text-xs text-slate-400">Automated · 3 quick questions</span>
             </span>
-            <button type="button" onClick={close} aria-label="Close chat" className="ml-auto rounded-full p-1.5 text-slate-400 hover:text-white">
+            <button type="button" onClick={close} aria-label="Close chat" className="ml-auto inline-flex size-11 items-center justify-center rounded-full text-slate-400 hover:text-white">
               <X className="size-4.5" aria-hidden />
             </button>
           </div>
@@ -153,9 +184,10 @@ export function WhatsAppChat({ number }: { number: string }) {
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Chat with us on WhatsApp"}
-        className="fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-lg shadow-black/40 transition hover:scale-105"
+        data-covering={covering && !open}
+        className="data-[covering=true]:pointer-events-none data-[covering=true]:opacity-0 data-[covering=true]:focus-visible:opacity-100 fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-lg shadow-black/40 transition hover:scale-105"
       >
-        {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-6" aria-hidden />}
+        {open ? <X className="size-6" aria-hidden /> : <WhatsAppLogo className="size-6" />}
       </button>
     </>
   );

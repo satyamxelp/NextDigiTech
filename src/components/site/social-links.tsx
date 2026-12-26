@@ -21,7 +21,7 @@ export function SocialLinks({ settings, className = "" }: { settings: SiteSettin
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Next Digitech on ${network.label}`}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/12 text-slate-400 transition hover:border-white/30 hover:text-white"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-slate-400 transition hover:border-white/30 hover:text-white"
           >
             <svg viewBox="0 0 24 24" className="size-4.5" fill="currentColor" aria-hidden>
               <path d={network.path} />

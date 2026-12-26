@@ -6,7 +6,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 
 export function Section({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`scroll-mt-24 py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`scroll-mt-24 py-12 lg:py-20 ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -28,7 +28,7 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <header className={`mb-12 max-w-2xl sm:mb-16 ${align === "center" ? "mx-auto text-center" : ""}`}>
+    <header className={`mb-8 max-w-2xl lg:mb-10 ${align === "center" ? "mx-auto text-center" : ""}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="text-3xl font-semibold sm:text-[2.5rem] sm:leading-[1.15]">{title}</h2>
       {description && <p className="mt-4 text-base leading-7 text-pretty text-slate-400 sm:text-lg">{description}</p>}

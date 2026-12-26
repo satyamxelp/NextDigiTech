@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { SERVICE_OPTIONS } from "@/lib/validation/options";
+import { AuditForm } from "./audit-form";
 import { ContactForm } from "./contact-form";
 
 /** Prefills the form from links such as /contact?plan=Scale. */
@@ -14,5 +15,6 @@ export function PrefilledContactForm({ planNames }: { planNames: string[] }) {
   const intent = params.get("intent") === "consultation" ? "consultation" : "general";
   const message = plan ? `I'm interested in the ${plan} plan.` : "";
 
+  if (intent === "consultation") return <AuditForm />;
   return <ContactForm key={`${intent}-${service}-${message}`} initialIntent={intent} initialService={service} initialMessage={message} />;
 }

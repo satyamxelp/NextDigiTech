@@ -35,7 +35,7 @@ export function ReportCard() {
             <div aria-hidden className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/10">
               <motion.div
                 data-reveal
-                className="h-full origin-left rounded-full bg-gradient-brand"
+                className="h-full origin-left rounded-full bg-brand-600"
                 style={{ width: `${(channel.cost / 500) * 100}%` }}
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}

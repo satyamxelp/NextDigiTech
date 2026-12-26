@@ -29,36 +29,36 @@ const PATHS = [
 export function GrowthPillars() {
   return (
     <Section>
-      <SectionHeading
-        eyebrow="Acquire, scale and retain"
-        title="Spending on ads but not growing?"
-        description="The problem is often not one ad. It can be the offer, the landing page, the tracking or the follow-up. We check all of them."
-      />
-      <LeadFunnel />
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <SectionHeading
+          eyebrow="Acquire, scale and retain"
+          title="Spending on ads but not growing?"
+          description="The problem is often not one ad. It can be the offer, the landing page, the tracking or the follow-up. We check all of them."
+        />
+        <LeadFunnel />
+      </div>
+      <ul className="mt-8 mb-6 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
         {PILLARS.map((pillar) => (
-          <li key={pillar.title}>
-            <Card className="h-full">
-              <h3 className="text-lg font-semibold">{pillar.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-400">
-                {pillar.points.map((point) => <li key={point}>{point}</li>)}
-              </ul>
-            </Card>
+          <li key={pillar.title} className="border-t-2 border-brand-600 pt-4">
+            <h3 className="text-lg font-semibold">{pillar.title}</h3>
+            <ul className="mt-3 space-y-1.5 text-sm leading-6 text-slate-400">
+              {pillar.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
           </li>
         ))}
       </ul>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {PATHS.map((path) => (
-          <Card key={path.title}>
+          <Card key={path.title} className="!p-5">
             <h3 className="text-xl font-semibold">{path.title}</h3>
             <p className="mt-3 text-sm leading-6 text-slate-400">{path.text}</p>
-            <ButtonLink href={path.href} variant="secondary" className="mt-5">
+            <ButtonLink href={path.href} variant="secondary" className="mt-3">
               {path.link} <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </Card>
         ))}
       </div>
-      <div className="mt-8 text-center">
+      <div className="mt-6 text-center max-sm:hidden">
         <ButtonLink href="/contact?intent=consultation" size="lg">Book a Free Audit</ButtonLink>
       </div>
     </Section>

@@ -22,7 +22,7 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label="Next Digitech home">
+    <Link href="/" className="group flex min-h-11 items-center gap-2.5" aria-label="Next Digitech home">
       <LogoMark className="size-9 transition-transform duration-300 group-hover:-translate-y-0.5" />
       <span className="text-[1.3rem] leading-none font-bold tracking-[-0.035em] whitespace-nowrap text-white">
         Next<span className="ml-[0.22em] font-medium text-brand-300">Digitech</span>

@@ -13,7 +13,7 @@ export function PauseMotion() {
       onClick={() => setPaused(state === "on")}
       aria-label={label}
       title={label}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-slate-300 hover:border-brand-400/60 hover:text-white"
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-slate-300 hover:border-brand-400/60 hover:text-white"
     >
       {state === "on" ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
     </button>

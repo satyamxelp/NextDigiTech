@@ -25,6 +25,11 @@
   --color-red-200: #991b1b;
   --color-red-300: #b91c1c;
 
+  /* One corner radius for cards and panels, one warm hairline. */
+  --radius-2xl: 1rem;
+  --radius-3xl: 1rem;
+  --color-line: #efe0d8;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* The device's own monospace: a second web font was 70 KB for a few small numbers. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -104,7 +109,7 @@
 }
 
 /* Cards float on the pale page: white with a soft green shadow. */
-.spotlight { background-color: #fff; box-shadow: 0 18px 45px -30px rgb(4 120 87 / 0.45); }
+.spotlight { background-color: #fff; box-shadow: 0 10px 30px -18px rgb(20 16 31 / 0.2); }
 
 /* Room for the mobile action bar on landing pages; the cookie banner sits above it. */
 @media (max-width: 47.99rem) { html:has([data-sticky-bar]) { --sticky-bar: 4.75rem; } }
@@ -169,7 +174,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgb(52 211 153 / 0.16), transparent 65%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgb(124 58 237 / 0.07), transparent 65%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;

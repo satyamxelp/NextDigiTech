@@ -8,12 +8,12 @@ import { getSettings } from "@/lib/content";
 
 // The page your ads point to: one message, one short form, no menu. Kept out of search results.
 export const metadata: Metadata = {
-  title: "Free Strategy Call",
-  description: "Tell us your name, number and what you need. Next Digitech will get in touch for a free strategy call.",
+  title: "Free Audit",
+  description: "Tell us your name, number and what you need. Next Digitech will get in touch for a free audit.",
   robots: { index: false, follow: true },
 };
 
-const POINTS = ["Free strategy call, no obligation", "Clear monthly reporting", "Your ad accounts stay yours"];
+const POINTS = ["Free audit, no obligation", "Clear monthly reporting", "Your ad accounts stay yours"];
 
 export default async function GetStartedPage() {
   const { whatsapp_number } = await getSettings();

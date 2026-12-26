@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, Loader2, MessageCircle } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/brand-logos";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
@@ -23,7 +24,7 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
   const chat = whatsapp ? whatsappLink(whatsapp, "Hi Next Digitech, I saw your ad and I'd like to talk about growing my business.") : "";
   const chatButton = chat && (
     <a href={chat} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-brand-400/60">
-      <MessageCircle className="size-4.5 text-brand-400" aria-hidden /> Message us on WhatsApp
+      <WhatsAppLogo className="size-4.5 text-[#25D366]" /> Message us on WhatsApp
     </a>
   );
 
@@ -94,7 +95,7 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
         started.current = true;
       }}
     >
-      <h2 className="text-xl font-semibold">Get your free strategy call</h2>
+      <h2 className="text-xl font-semibold">Get your free audit</h2>
       <div>
         <label htmlFor="full_name" className="mb-1.5 block text-sm text-slate-300">Your name</label>
         <input {...invalid("full_name")} className="field" autoComplete="name" maxLength={100} />
@@ -122,7 +123,7 @@ export function LeadForm({ whatsapp }: { whatsapp: string }) {
       )}
       <Button type="submit" size="lg" className="w-full" disabled={status === "sending"}>
         {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-        {status === "sending" ? "Sending…" : "Request my call"}
+        {status === "sending" ? "Sending…" : "Book a Free Audit"}
         {status !== "sending" && <ArrowRight className="size-4" aria-hidden />}
       </Button>
       <p className="text-center text-xs leading-5 text-slate-500">

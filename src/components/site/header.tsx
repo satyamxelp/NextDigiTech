@@ -6,10 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import type { NAV_LINKS } from "@/content/site";
 import { Logo } from "./logo";
 
-export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][] }) {
+export function Header({ links }: { links: { href: string; label: string }[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // Remember which page the menu was opened on, so navigating closes it.
@@ -25,7 +24,7 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
 
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 64rem)");
+    const desktop = window.matchMedia("(min-width: 48rem)");
     const close = () => setMenuPath(null);
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
     document.body.style.overflow = "hidden";
@@ -46,7 +45,7 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
@@ -54,7 +53,7 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-2 text-sm whitespace-nowrap transition xl:px-3.5 ${active ? "bg-white/[0.07] text-white" : "text-slate-400 hover:text-white"}`}
+                className={`inline-flex min-h-11 items-center rounded-full px-2.5 text-sm whitespace-nowrap transition lg:px-3.5 ${active ? "bg-white/[0.07] text-white" : "text-slate-400 hover:text-white"}`}
               >
                 {link.label}
               </Link>
@@ -62,15 +61,12 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" variant="ghost" size="sm" className="max-sm:hidden lg:max-xl:hidden">
-            Contact
-          </ButtonLink>
           <ButtonLink href="/contact?intent=consultation" size="sm" className="whitespace-nowrap max-sm:hidden">
-            Book a Strategy Call
+            Book a Free Audit
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/12 text-white lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-white md:hidden"
             onClick={() => setMenuPath(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -90,7 +86,7 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/[0.08] bg-ink-950 px-5 pt-4 pb-10 lg:hidden"
+            className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/[0.08] bg-ink-950 px-5 pt-4 pb-10 md:hidden"
           >
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuPath(null)} className="block border-b border-white/[0.07] py-4 text-lg text-white">
@@ -99,7 +95,7 @@ export function Header({ links }: { links: readonly (typeof NAV_LINKS)[number][]
             ))}
             <div className="mt-6 grid gap-3">
               <ButtonLink href="/contact?intent=consultation" size="lg" onClick={() => setMenuPath(null)}>
-                Book a Free Strategy Call
+                Book a Free Audit
               </ButtonLink>
               <ButtonLink href="/contact" variant="secondary" size="lg" onClick={() => setMenuPath(null)}>
                 Contact us

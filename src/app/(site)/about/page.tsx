@@ -1,4 +1,5 @@
-import { ArrowRight, MapPin, MessageCircle, Phone, Plus } from "lucide-react";
+import { ArrowRight, MapPin, Phone, Plus } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/brand-logos";
 import Link from "next/link";
 import { GrowthSystem } from "@/components/illustrations/growth-system";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -76,7 +77,7 @@ export default async function AboutPage() {
         description={`We are a digital marketing and technology agency in ${SITE.city}, India. We help businesses get more leads and customers online.`}
       >
         <ButtonLink href="/contact?intent=consultation" size="lg">
-          Book a Strategy Call <ArrowRight className="size-4" aria-hidden />
+          Book a Free Audit <ArrowRight className="size-4" aria-hidden />
         </ButtonLink>
       </PageHero>
       <Section>
@@ -145,7 +146,7 @@ export default async function AboutPage() {
               )}
               {whatsapp && (
                 <li className="flex items-center gap-3">
-                  <MessageCircle className="size-5 text-brand-400" aria-hidden />
+                  <WhatsAppLogo className="size-5 text-[#25D366]" />
                   <a href={whatsappLink(whatsapp, "Hi Next Digitech, I'd like to know more about you.")} target="_blank" rel="noopener noreferrer" className="hover:text-white">Chat on WhatsApp</a>
                 </li>
               )}

@@ -11,7 +11,7 @@ const VARIANTS = {
   danger: "border border-red-400/30 text-red-300 hover:bg-red-400/10",
 };
 
-const SIZES = { sm: "h-9 px-4 text-sm", md: "h-11 px-5 text-sm", lg: "h-12 px-6 text-[0.9375rem]" };
+const SIZES = { sm: "h-11 px-4 text-sm", md: "h-11 px-5 text-sm", lg: "h-12 px-6 text-[0.9375rem]" };
 
 export interface ButtonStyle {
   variant?: keyof typeof VARIANTS;

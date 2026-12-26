@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getResource, resourceSchema } from "@/lib/admin/resources";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { isSameOrigin } from "@/lib/http";
-import { contactSchema, fieldErrors, normalizeUrl } from "@/lib/validation/contact";
+import { contactSchema, fieldErrors, normalizeUrl, auditLeadSchema, fromAuditLead } from "@/lib/validation/contact";
 import { settingsSchema } from "@/lib/validation/settings";
 
 const enquiry = {
@@ -83,5 +83,19 @@ describe("security helpers", () => {
     expect(isSameOrigin(request("http://site.test"))).toBe(true);
     expect(isSameOrigin(request("http://evil.test"))).toBe(false);
     expect(isSameOrigin(request())).toBe(false);
+  });
+});
+
+describe("short audit form", () => {
+  const lead = { intent: "audit", full_name: "Test Rahul", phone: "9876543210", website_url: "example.in", service: "Not sure yet", budget: "₹10,000 – ₹25,000", consent: true, source_path: "/contact", company_fax: "" };
+
+  it("accepts four fields and records a consultation request", () => {
+    const parsed = auditLeadSchema.transform(fromAuditLead).parse(lead);
+    expect(parsed).toMatchObject({ intent: "consultation", website_url: "https://example.in", email: "" });
+  });
+
+  it("needs a budget, but not a website", () => {
+    expect(auditLeadSchema.safeParse({ ...lead, website_url: "" }).success).toBe(true);
+    expect(auditLeadSchema.safeParse({ ...lead, budget: "" }).success).toBe(false);
   });
 });

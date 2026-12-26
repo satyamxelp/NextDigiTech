@@ -82,6 +82,35 @@ export const quickLeadSchema = z.object({
   submission_id: submissionId,
 });
 
+/** The short form behind "Book a Free Audit": name, phone, website and monthly ad budget. */
+export const auditLeadSchema = z.object({
+  intent: z.literal("audit"),
+  full_name: contactSchema.shape.full_name,
+  phone: contactSchema.shape.phone,
+  website_url: contactSchema.shape.website_url,
+  service: contactSchema.shape.service,
+  budget: z.enum(AD_BUDGET_OPTIONS, { error: "Choose a budget range" }),
+  consent: contactSchema.shape.consent,
+  source_path: contactSchema.shape.source_path,
+  company_fax: contactSchema.shape.company_fax,
+  attribution,
+  submission_id: submissionId,
+});
+
+export function fromAuditLead(lead: z.output<typeof auditLeadSchema>): ContactData {
+  return {
+    ...lead,
+    intent: "consultation",
+    budget: lead.budget as ContactData["budget"],
+    business_name: "",
+    email: "",
+    message: "",
+    preferred_date: "",
+    preferred_time: "",
+    timezone: "",
+  };
+}
+
 /** The form on the service landing pages: name, mobile, business type and budget. */
 export const landingLeadSchema = z.object({
   intent: z.literal("landing"),

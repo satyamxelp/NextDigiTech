@@ -1,4 +1,5 @@
-import { ArrowRight, Check, MessageCircle, Phone, Plus } from "lucide-react";
+import { ArrowRight, Check, Phone, Plus } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/brand-logos";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/button";
@@ -77,7 +78,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
               <a href="#enquire" className={buttonClasses({ size: "lg" })}>Get Free Consultation <ArrowRight className="size-4" aria-hidden /></a>
               {chat && (
                 <a href={chat} target="_blank" rel="noopener noreferrer" className={buttonClasses({ size: "lg", variant: "secondary" })}>
-                  <MessageCircle className="size-4 text-brand-400" aria-hidden /> Chat on WhatsApp
+                  <WhatsAppLogo className="size-4 text-[#25D366]" /> Chat on WhatsApp
                 </a>
               )}
             </div>
@@ -233,7 +234,7 @@ export function LandingPage({ page, whatsapp, phone, studies }: { page: LandingC
         )}
         {chat && (
           <a href={chat} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary" }, "!h-12 !gap-1.5 !px-3 !text-[0.8125rem] whitespace-nowrap")}>
-            <MessageCircle className="size-4 text-brand-400" aria-hidden /> WhatsApp
+            <WhatsAppLogo className="size-4 text-[#25D366]" /> WhatsApp
           </a>
         )}
         <a href="#enquire" className={buttonClasses({}, "!h-12 !gap-1.5 !px-3 !text-[0.8125rem] whitespace-nowrap")}>Free Consultation</a>

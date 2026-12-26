@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProofStrip } from "@/components/home/proof-strip";
 import { BudgetCalculator } from "@/components/home/budget-calculator";
 import { GrowthPillars } from "@/components/home/growth-pillars";
 import { Hero } from "@/components/home/hero";
@@ -73,6 +74,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <ProofStrip />
       <TrustStrip />
       <GrowthPillars />
       <BudgetCalculator />

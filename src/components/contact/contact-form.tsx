@@ -214,7 +214,7 @@ export function ContactForm({
 
       <Button type="submit" size="lg" className="mt-6 w-full" disabled={status === "sending"}>
         {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4" aria-hidden />}
-        {status === "sending" ? "Sending…" : intent === "consultation" ? "Request my strategy call" : "Send enquiry"}
+        {status === "sending" ? "Sending…" : intent === "consultation" ? "Book a Free Audit" : "Send enquiry"}
       </Button>
     </form>
   );

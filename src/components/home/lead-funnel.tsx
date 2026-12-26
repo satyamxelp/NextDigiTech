@@ -11,13 +11,13 @@ const STAGES: { name: string; width: string; leak?: string }[] = [
 /** Where buyers drop out, in order. The widths only show narrowing and are not measurements. */
 export function LeadFunnel() {
   return (
-    <figure className="mb-12">
+    <figure>
       <ol aria-label="Sales funnel and common leaks" className="mx-auto max-w-2xl">
         {STAGES.map((stage) => (
           <li key={stage.name}>
-            <p className="mx-auto rounded-xl bg-gradient-brand px-4 py-3 text-center font-medium text-white" style={{ width: stage.width }}>{stage.name}</p>
+            <p className="mx-auto rounded-xl bg-brand-600 px-4 py-2 text-center text-sm font-medium text-white" style={{ width: stage.width }}>{stage.name}</p>
             {stage.leak ? (
-              <p className="flex items-center justify-center gap-1.5 py-2 text-sm text-amber-200">
+              <p className="flex items-center justify-center gap-1.5 py-1 text-xs text-amber-200">
                 <TriangleAlert className="size-4" aria-hidden /> Common leak: {stage.leak}
               </p>
             ) : (

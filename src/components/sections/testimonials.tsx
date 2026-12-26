@@ -4,28 +4,8 @@ import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import type { Testimonial } from "@/content/types";
 
-const PROMISES = [
-  { title: "A clear monthly report", text: "What was done, what it cost and what we will change next, in plain words." },
-  { title: "Your accounts stay yours", text: "You keep ownership of your ad accounts, website and data." },
-  { title: "A free audit first", text: "We look at your ads and website before you decide to pay for anything." },
-];
-
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
-  // Until there are real reviews, say what we commit to instead of showing an empty box.
-  if (!testimonials.length)
-    return (
-      <Section className="border-t border-white/[0.07]">
-        <SectionHeading eyebrow="Our commitment" title="What you can expect from us" />
-        <ul className="grid gap-4 md:grid-cols-3">
-          {PROMISES.map((promise) => (
-            <li key={promise.title} className={`p-7 ${cardClasses}`}>
-              <h3 className="text-lg font-semibold">{promise.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-400">{promise.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    );
+  if (!testimonials.length) return null;
   // Real reviews sort first; once there are any, stop showing placeholders beside them.
   const real = testimonials.filter((t) => !t.is_placeholder);
   const shown = real.length ? real : testimonials;

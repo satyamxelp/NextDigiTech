@@ -1,4 +1,5 @@
-import { CalendarDays, Mail, MessageCircle, Phone } from "lucide-react";
+import { CalendarDays, Mail, Phone } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/brand-logos";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -48,7 +49,7 @@ export default async function ContactPage() {
               <>
                 <h2 className="text-lg font-semibold">Prefer to reach us directly?</h2>
                 {settings.whatsapp_number && (
-                  <Channel external href={whatsappLink(settings.whatsapp_number, "Hi Next Digitech, I'd like to talk about growing my business.")} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Chat with us" />
+                  <Channel external href={whatsappLink(settings.whatsapp_number, "Hi Next Digitech, I'd like to talk about growing my business.")} icon={<WhatsAppLogo className="size-5" />} label="WhatsApp" value="Chat with us" />
                 )}
                 {email && <Channel href={`mailto:${email}`} icon={<Mail className="size-5" />} label="Business email" value={email} />}
                 {phone && <Channel href={`tel:${phone.replace(/[^\d+]/g, "")}`} icon={<Phone className="size-5" />} label="Phone" value={phone} />}
